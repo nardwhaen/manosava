@@ -136,9 +136,9 @@ public enum Talent {
 	//Noa T1: 감옥 식사, 달라붙는 페인트, 흩뿌려진 페인트
 	NOA_MEAL(198), STICKY_PAINT(34), SCATTERED_PAINT(35), //[Manosaba] 감옥 식사: 노아 하늘색 접시 + 초록 배터리
 	//Noa T2: 덧칠하기, 상상하는 대로, 나비가 날라가~, 따라 그리기!
-	OVERPAINT(37), AS_IMAGINED(38), BUTTERFLIES(39), COPY_DRAWING(40),
+	OVERPAINT(37), AS_IMAGINED(38), BUTTERFLIES(39), COPY_DRAWING(201), //[Manosaba] 따라 그리기 전용 아이콘
 	//Noa T3: 거리 예술가, 가짜 예술가
-	STREET_ARTIST(41, 3), FAKE_ARTIST(42, 3),
+	STREET_ARTIST(41, 3), FAKE_ARTIST(200, 3), //[Manosaba] 가짜 예술가 전용 아이콘
 	//환상의 정원 T3: 다시 그려야 겠다~, 보호받는 공주님, 살아 움직이는 그림
 	REDRAW(192, 3), PROTECTED_PRINCESS(193, 3), LIVING_PAINTING(194, 3), //[Manosaba] 전용 아이콘 (정원 버튼 + 배지)
 	//마녀화: 액체 조종 마법 T3: 검게 물드는 눈물, 넘쳐흐르는 물감, 들키고 싶지 않은 원죄
@@ -492,7 +492,7 @@ public enum Talent {
 
 	public int icon(){
 		if (noaVersion()){ //[Manosaba] 마법사 특성 아이콘을 임시로 사용
-			return this == THIEFS_INTUITION ? 33 : 199; //[Manosaba] 와, 밥이다!: 노아 하늘색 접시 + 시계
+			return this == THIEFS_INTUITION ? 65 : 199; //[Manosaba] 호기심 많은 아이: 도적 원본 아이콘 / 와, 밥이다!: 노아 하늘색 접시 + 시계
 		}
 		if (this == HEROIC_ENERGY){
 			if (Ratmogrify.useRatroicEnergy){
