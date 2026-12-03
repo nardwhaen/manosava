@@ -27,6 +27,24 @@ Shattered Pixel Dungeon v4.0.0 기반 모드 (GPLv3). 자세한 빌드·구조 �
 - 예시: 셰리 `core/src/main/assets/sprites/sherry.png`, 노아 견본 `core/src/main/assets/sprites/noa.png` (`_manosaba_art/noa.aseprite`)
 - 게임은 `HeroSprite.singleRow()`에 들어 있는 직업만 이 한 줄짜리 시트로 읽는다.
 
+## 캐릭터 대표색 (아이콘 배경 등에 사용)
+| 죄수번호 | 캐릭터 | 대표색 |
+|---|---|---|
+| 658 | 사쿠라바 에마 | #FFAABB |
+| 659 | 니카이도 히로 | #992244 |
+| 660 | 나츠메 안안 | #8899CC |
+| 661 | 죠가사키 노아 | #CCEEFF (하늘색) |
+| 662 | 하스미 레이아 | #CCAA88 |
+| 663 | 사에키 미리아 | #CC9966 |
+| 664 | 호쇼 마고 | #AA77EE |
+| 665 | 쿠로베 나노카 | #9999AA |
+| 666 | 시토 아리사 | #AA2233 |
+| 667 | 타치바나 셰리 | #99AADD |
+| 668 | 토노 한나 | #AABB44 |
+| 669 | 사와타리 코코 | #FF7744 |
+| 670 | 히카미 메루루 | #AAAABB |
+- 특성 아이콘: 직업 특성은 대표색 배경, 식사 특성도 대표색 배경의 접시. 보조 직업 특성은 보조 직업 아이콘 + 오른쪽 아래 배지(원작 배지 규칙, `_manosaba_art/original_sheets/badge_legend.png`).
+
 ## 이미지 생성 (OpenAI API)
 - 키와 모델은 프로젝트 폴더의 `.env`: `OPENAI_API_KEY`, `OPENAI_IMAGE_MODEL` (gpt-image-2.5-sunburst)
 - 생성 이미지는 **참고용 콘셉트**로 쓰고, 게임 스프라이트는 반드시 위 틀(12x17 칸)에 맞춰 픽셀 단위로 정리한다. 생성 이미지를 그대로 축소해서 시트에 넣지 않는다.

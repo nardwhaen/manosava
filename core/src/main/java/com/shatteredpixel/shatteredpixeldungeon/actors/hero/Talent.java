@@ -134,7 +134,7 @@ public enum Talent {
 	//[Manosaba] 죠가사키 노아 전용 특성 (원본 마법사 자리, 아이콘은 마법사 특성 아이콘을 임시로 사용)
 	//효과가 원본과 같은 특성은 원본을 그대로 씀: 호기심 많은 아이=THIEFS_INTUITION, 와, 밥이다!=MYSTICAL_MEAL, 마법의 갑옷=HEROIC_ENERGY
 	//Noa T1: 감옥 식사, 달라붙는 페인트, 흩뿌려진 페인트
-	NOA_MEAL(32), STICKY_PAINT(34), SCATTERED_PAINT(35),
+	NOA_MEAL(198), STICKY_PAINT(34), SCATTERED_PAINT(35), //[Manosaba] 감옥 식사: 노아 하늘색 접시 + 초록 배터리
 	//Noa T2: 덧칠하기, 상상하는 대로, 나비가 날라가~, 따라 그리기!
 	OVERPAINT(37), AS_IMAGINED(38), BUTTERFLIES(39), COPY_DRAWING(40),
 	//Noa T3: 거리 예술가, 가짜 예술가
@@ -492,7 +492,7 @@ public enum Talent {
 
 	public int icon(){
 		if (noaVersion()){ //[Manosaba] 마법사 특성 아이콘을 임시로 사용
-			return this == THIEFS_INTUITION ? 33 : 36;
+			return this == THIEFS_INTUITION ? 33 : 199; //[Manosaba] 와, 밥이다!: 노아 하늘색 접시 + 시계
 		}
 		if (this == HEROIC_ENERGY){
 			if (Ratmogrify.useRatroicEnergy){
