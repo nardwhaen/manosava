@@ -140,9 +140,9 @@ public enum Talent {
 	//Noa T3: 거리 예술가, 가짜 예술가
 	STREET_ARTIST(41, 3), FAKE_ARTIST(42, 3),
 	//환상의 정원 T3: 다시 그려야 겠다~, 보호받는 공주님, 살아 움직이는 그림
-	REDRAW(43, 3), PROTECTED_PRINCESS(44, 3), LIVING_PAINTING(45, 3),
+	REDRAW(192, 3), PROTECTED_PRINCESS(193, 3), LIVING_PAINTING(194, 3), //[Manosaba] 전용 아이콘 (정원 버튼 + 배지)
 	//마녀화: 액체 조종 마법 T3: 검게 물드는 눈물, 넘쳐흐르는 물감, 들키고 싶지 않은 원죄
-	BLACK_TEARS(46, 3), OVERFLOWING_PAINT(47, 3), HIDDEN_SIN(48, 3),
+	BLACK_TEARS(195, 3), OVERFLOWING_PAINT(196, 3), HIDDEN_SIN(197, 3), //[Manosaba] 전용 아이콘 (마녀화 버튼 + 배지)
 	//노아의 아틀리에! T4: 어디로든 문, 어디 갔게~?, 영감이 떠올랐어!
 	ANYWHERE_DOOR(49, 4), WHERE_DID_I_GO(50, 4), INSPIRATION(51, 4),
 	//물거품이 되어 T4: 잡을 수 없는 물방울, 노아도 싸울 수 있어~, 물이 노아를 지켜줘~
