@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon; //[Manosaba]
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentButton;
@@ -63,7 +64,7 @@ public class WndHeroInfo extends WndTabbed {
 				tabIcon = new ItemSprite(ItemSpriteSheet.SEAL, null);
 				break;
 			case MAGE: //[Manosaba] 노아: 페인트 통
-				tabIcon = new ItemSprite(ItemSpriteSheet.BREW_AQUA, null);
+				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_PAINTCAN, null);
 				break;
 			case ROGUE:
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_CLOAK, null);
@@ -182,9 +183,9 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case MAGE: //[Manosaba] 노아: 페인트 통, 시작 장비, 마녀 인자, 감정
-					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.BREW_AQUA),
+					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.ARTIFACT_PAINTCAN),
 							new ItemSprite(ItemSpriteSheet.WORN_SHORTSWORD),
-							new TalentIcon(Talent.BLACK_TEARS),
+							new HeroIcon(HeroSubClass.NOA_WITCH), //[Manosaba] 마녀 인자: 마녀화 아이콘
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case ROGUE:
