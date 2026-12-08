@@ -86,7 +86,7 @@ public class BubbleForm extends ArmorAbility {
 
 	@Override
 	public int icon() {
-		return HeroIcon.ENDURE; //TODO 전용 아이콘
+		return HeroIcon.NOA_BUBBLE; //[Manosaba] 물거품 전용 아이콘
 	}
 
 	@Override

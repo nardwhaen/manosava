@@ -146,7 +146,7 @@ public enum Talent {
 	//노아의 아틀리에! T4: 어디로든 문, 어디 갔게~?, 영감이 떠올랐어!
 	ANYWHERE_DOOR(49, 4), WHERE_DID_I_GO(50, 4), INSPIRATION(51, 4),
 	//물거품이 되어 T4: 잡을 수 없는 물방울, 노아도 싸울 수 있어~, 물이 노아를 지켜줘~
-	UNCATCHABLE_DROP(52, 4), NOA_CAN_FIGHT(53, 4), WATER_PROTECTS(54, 4),
+	UNCATCHABLE_DROP(208, 4), NOA_CAN_FIGHT(209, 4), WATER_PROTECTS(210, 4), //[Manosaba] 물거품 아이콘 + 배지
 	//드리핑 T4: 비가 그치지 않아, 비로 차오르는 물감, 차가운 비
 	ENDLESS_RAIN(55, 4), RAIN_PAINT(56, 4), COLD_RAIN(57, 4),
 
