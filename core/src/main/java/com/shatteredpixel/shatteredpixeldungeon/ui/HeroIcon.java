@@ -76,6 +76,7 @@ public class HeroIcon extends Image {
 	public static final int POWER_OF_MANY   = 33;
 	public static final int RATMOGRIFY      = 34;
 	public static final int NOA_BUBBLE      = 35; //[Manosaba] 노아 물거품이 되어 (형체가 거품으로 흩어짐)
+	public static final int NOA_DRIPPING    = 36; //[Manosaba] 노아 드리핑 (둥근 덩어리에서 떨어지는 물방울)
 
 	//cleric spells
 	public static final int GUIDING_LIGHT   = 40;

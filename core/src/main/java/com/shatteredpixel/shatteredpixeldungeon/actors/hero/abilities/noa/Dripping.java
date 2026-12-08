@@ -107,7 +107,7 @@ public class Dripping extends ArmorAbility {
 
 	@Override
 	public int icon() {
-		return HeroIcon.NATURES_POWER; //TODO 전용 아이콘
+		return HeroIcon.NOA_DRIPPING; //[Manosaba] 드리핑 전용 아이콘
 	}
 
 	@Override
