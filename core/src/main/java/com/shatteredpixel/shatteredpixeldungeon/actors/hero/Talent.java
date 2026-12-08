@@ -148,7 +148,7 @@ public enum Talent {
 	//물거품이 되어 T4: 잡을 수 없는 물방울, 노아도 싸울 수 있어~, 물이 노아를 지켜줘~
 	UNCATCHABLE_DROP(208, 4), NOA_CAN_FIGHT(209, 4), WATER_PROTECTS(210, 4), //[Manosaba] 물거품 아이콘 + 배지
 	//드리핑 T4: 비가 그치지 않아, 비로 차오르는 물감, 차가운 비
-	ENDLESS_RAIN(55, 4), RAIN_PAINT(56, 4), COLD_RAIN(57, 4),
+	ENDLESS_RAIN(211, 4), RAIN_PAINT(212, 4), COLD_RAIN(213, 4), //[Manosaba] 드리핑 특성 전용 아이콘
 
 	//Mage T1
 	EMPOWERING_MEAL(32), SCHOLARS_INTUITION(33), LINGERING_MAGIC(34), BACKUP_BARRIER(35),
