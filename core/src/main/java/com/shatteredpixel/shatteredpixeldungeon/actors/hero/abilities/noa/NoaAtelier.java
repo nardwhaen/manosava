@@ -219,7 +219,7 @@ public class NoaAtelier extends ArmorAbility {
 
 	@Override
 	public int icon() {
-		return HeroIcon.WARP_BEACON; //TODO 전용 아이콘
+		return HeroIcon.NOA_ATELIER; //[Manosaba] 아틀리에 전용 아이콘
 	}
 
 	@Override
