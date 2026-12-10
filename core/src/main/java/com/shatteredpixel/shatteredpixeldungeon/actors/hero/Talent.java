@@ -144,7 +144,7 @@ public enum Talent {
 	//마녀화: 액체 조종 마법 T3: 검게 물드는 눈물, 넘쳐흐르는 물감, 들키고 싶지 않은 원죄
 	BLACK_TEARS(195, 3), OVERFLOWING_PAINT(196, 3), HIDDEN_SIN(197, 3), //[Manosaba] 전용 아이콘 (마녀화 버튼 + 배지)
 	//노아의 아틀리에! T4: 어디로든 문, 어디 갔게~?, 영감이 떠올랐어!
-	ANYWHERE_DOOR(49, 4), WHERE_DID_I_GO(50, 4), INSPIRATION(51, 4),
+	ANYWHERE_DOOR(214, 4), WHERE_DID_I_GO(219, 4), INSPIRATION(220, 4), //[Manosaba] 아틀리에 문 + 배지
 	//물거품이 되어 T4: 잡을 수 없는 물방울, 노아도 싸울 수 있어~, 물이 노아를 지켜줘~
 	UNCATCHABLE_DROP(208, 4), NOA_CAN_FIGHT(209, 4), WATER_PROTECTS(210, 4), //[Manosaba] 물거품 아이콘 + 배지
 	//드리핑 T4: 비가 그치지 않아, 비로 차오르는 물감, 차가운 비
