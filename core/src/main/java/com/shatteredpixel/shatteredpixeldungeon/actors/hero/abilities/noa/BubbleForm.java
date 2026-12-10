@@ -200,7 +200,7 @@ public class BubbleForm extends ArmorAbility {
 		private static final com.watabou.noosa.particles.Emitter.Factory FIZZ = new com.watabou.noosa.particles.Emitter.Factory() {
 			@Override
 			public void emit( com.watabou.noosa.particles.Emitter emitter, int index, float x, float y ) {
-				com.watabou.noosa.particles.PixelParticle p = emitter.recycle(com.watabou.noosa.particles.PixelParticle.Shrinking.class);
+				com.watabou.noosa.particles.PixelParticle p = (com.watabou.noosa.particles.PixelParticle) emitter.recycle(com.watabou.noosa.particles.PixelParticle.Shrinking.class);
 				p.reset(x, y, com.watabou.utils.Random.oneOf(0xFFFFFF, 0xC8F0FF, 0x9FDCFF), com.watabou.utils.Random.Float(1f, 2f), com.watabou.utils.Random.Float(0.3f, 0.7f));
 				p.speed.set(com.watabou.utils.Random.Float(-2f, 2f), -com.watabou.utils.Random.Float(4f, 10f));
 			}
