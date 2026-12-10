@@ -62,8 +62,22 @@ public class Praise extends ArmorAbility {
 			Buff.affect(hero, Swiftthistle.TimeBubble.class).reset(bubble);
 		}
 
-		//TODO 이펙트: 칭찬을 떠올리는 연출 (아트 작업 때 추가)
+		//[Manosaba] 칭찬을 떠올리는 연출: 머리 위에 느낌표가 잠깐 뜨고 하트가 퐁퐁 올라옴
 		hero.sprite.operate(hero.pos);
+		hero.sprite.showAlert();
+		final com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite spr = hero.sprite;
+		spr.parent.add(new com.watabou.noosa.Gizmo(){
+			float t = 0;
+			@Override
+			public void update() {
+				super.update();
+				t += com.watabou.noosa.Game.elapsed;
+				if (t > 1.2f){ spr.hideAlert(); killAndErase(); }
+			}
+		});
+		com.watabou.noosa.particles.Emitter hearts = spr.emitter();
+		if (hearts != null) hearts.start(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.factory(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.HEART), 0.15f, 4);
+		com.watabou.noosa.audio.Sample.INSTANCE.play(com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.CHARMS);
 
 		armor.charge -= chargeUse(hero);
 		armor.updateQuickslot();

@@ -94,7 +94,7 @@ public class Culprit extends ArmorAbility {
 		armor.charge -= cost;
 		armor.updateQuickslot();
 
-		//TODO 이펙트: 범인 지목 연출 (아트 작업 때 추가)
+		//[Manosaba] 범인 지목 연출: 지목된 적 머리 위에 돋보기 (CulpritMark.fx)
 		hero.sprite.zap(target);
 
 		//지목은 턴을 소모하지 않음

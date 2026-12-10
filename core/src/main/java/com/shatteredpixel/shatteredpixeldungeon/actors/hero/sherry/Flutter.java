@@ -116,7 +116,12 @@ public class Flutter extends Buff implements ActionIndicator.Action {
 		Buff.prolong(target, Haste.class, duration);
 		Buff.prolong(target, Levitation.class, duration);
 
-		//TODO 이펙트: 요정이에요! 발동 연출 (아트 작업 때 추가)
+		//[Manosaba] 요정이에요! 발동 연출: 반짝이 가루가 몸에서 흩날림
+		if (target.sprite != null){
+			target.sprite.centerEmitter().burst(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.factory(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.STAR), 8);
+			target.sprite.emitter().burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle.STATIC, 10);
+		}
+		com.watabou.noosa.audio.Sample.INSTANCE.play(com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.CHARMS);
 		target.sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "activated"));
 
 		ActionIndicator.clearAction(this);

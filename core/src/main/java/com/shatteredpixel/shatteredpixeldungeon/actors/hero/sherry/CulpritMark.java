@@ -89,6 +89,46 @@ public class CulpritMark extends Buff {
 		return true;
 	}
 
+	//[Manosaba] 범인으로 지목된 적 머리 위에 돋보기가 떠 있음 (지목이 풀릴 때까지)
+	private transient Magnifier magnifier;
+
+	@Override
+	public void fx( boolean on ) {
+		if (on){
+			if (target.sprite != null && target.sprite.parent != null && (magnifier == null || magnifier.parent == null)){
+				magnifier = new Magnifier(target);
+				target.sprite.parent.add(magnifier);
+			}
+		} else if (magnifier != null){
+			magnifier.killAndErase();
+			magnifier = null;
+		}
+	}
+
+	private static class Magnifier extends com.watabou.noosa.Group {
+		private final Char ch;
+		private final Image img;
+		private float time = 0;
+		Magnifier( Char ch ){
+			this.ch = ch;
+			img = com.shatteredpixel.shatteredpixeldungeon.ui.Icons.get(com.shatteredpixel.shatteredpixeldungeon.ui.Icons.MAGNIFY);
+			img.hardlight(1f, 0.85f, 0.3f);
+			add(img);
+		}
+		@Override
+		public void update() {
+			super.update();
+			if (ch.sprite == null || !ch.isAlive()){ killAndErase(); return; }
+			time += com.watabou.noosa.Game.elapsed;
+			//처음에 크게 뿅 나타났다가 작아짐, 이후 위아래로 살짝 둥실
+			float s = time < 0.25f ? 1f - (time / 0.25f) * 0.4f : 0.6f;
+			img.scale.set(s);
+			img.x = ch.sprite.center().x - img.width() / 2f;
+			img.y = ch.sprite.y - img.height() - 1f + (float)Math.sin(time * 4f);
+			img.visible = ch.sprite.visible;
+		}
+	}
+
 	@Override
 	public int icon() {
 		return BuffIndicator.MARK; //TODO 전용 아이콘
