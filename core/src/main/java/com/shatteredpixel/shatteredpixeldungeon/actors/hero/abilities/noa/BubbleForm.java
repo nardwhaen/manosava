@@ -141,8 +141,7 @@ public class BubbleForm extends ArmorAbility {
 			if (target instanceof Hero && Dungeon.hero == target) GLog.i(Messages.get(BubbleForm.class, "ended"));
 		}
 
-		//[Manosaba] 물거품 상태인 동안 노아 모습은 사라지고, 그 자리에 물방울들이 빙글빙글 돎
-		// + 작은 기포가 보글보글 생기고, 큰 거품도 가끔 떠오름
+		//[Manosaba] 물거품 상태인 동안 노아 모습은 사라지고, 그 자리에서 크고 작은 물거품이 제자리에서 보글보글
 		private transient com.watabou.noosa.particles.Emitter fizz;
 		private transient com.watabou.noosa.particles.Emitter bubbles;
 		private transient BubbleBody body;
@@ -155,13 +154,13 @@ public class BubbleForm extends ArmorAbility {
 					body = new BubbleBody(target);
 					target.sprite.parent.add(body);
 				}
+				if (bubbles == null || !bubbles.alive || bubbles.parent == null){
+					bubbles = target.sprite.emitter();
+					if (bubbles != null) bubbles.pour(IN_PLACE, 0.08f);
+				}
 				if (fizz == null || !fizz.alive || fizz.parent == null){
 					fizz = target.sprite.emitter();
 					if (fizz != null) fizz.pour(FIZZ, 0.06f);
-				}
-				if (bubbles == null || !bubbles.alive || bubbles.parent == null){
-					bubbles = target.sprite.emitter();
-					if (bubbles != null) bubbles.pour(Speck.factory(Speck.BUBBLE), 0.5f);
 				}
 			} else {
 				if (fizz != null){ fizz.on = false; fizz = null; }
@@ -170,53 +169,31 @@ public class BubbleForm extends ArmorAbility {
 			}
 		}
 
-		//노아 그림을 숨기고 그 자리에서 물방울을 돌리는 그룹
-		private static class BubbleBody extends com.watabou.noosa.Group {
-			private static final int DROPS = 7;
+		//노아 그림을 숨겨 두는 보이지 않는 도우미
+		private static class BubbleBody extends com.watabou.noosa.Gizmo {
 			private final Char ch;
-			private final com.watabou.noosa.PseudoPixel[] drop = new com.watabou.noosa.PseudoPixel[DROPS];
-			private final com.watabou.noosa.PseudoPixel[] shine = new com.watabou.noosa.PseudoPixel[DROPS];
-			private float time = 0;
-
-			BubbleBody( Char ch ){
-				this.ch = ch;
-				for (int i = 0; i < DROPS; i++){
-					drop[i] = new com.watabou.noosa.PseudoPixel(0, 0, 0x5FB4FA);
-					shine[i] = new com.watabou.noosa.PseudoPixel(0, 0, 0xE6F7FF);
-					add(drop[i]); add(shine[i]);
-				}
-			}
-
+			BubbleBody( Char ch ){ this.ch = ch; }
 			@Override
 			public void update() {
 				super.update();
-				if (ch.sprite == null) return;
-				ch.sprite.alpha(0f); //노아 모습 숨김
-				time += com.watabou.noosa.Game.elapsed;
-				com.watabou.utils.PointF c = ch.sprite.center();
-				for (int i = 0; i < DROPS; i++){
-					float a = time * 3f + i * (float)(Math.PI * 2 / DROPS);
-					float sin = (float)Math.sin(a), cos = (float)Math.cos(a);
-					//타원으로 돌면서 위아래로 살짝 출렁임 (앞쪽에 올 때 조금 더 크고 밝게)
-					float px = c.x + cos * 5.5f;
-					float py = c.y + 1f + sin * 3f + (float)Math.sin(time * 5f + i) * 1.2f;
-					float sz = sin > 0 ? 2f : 1.5f;
-					drop[i].size(sz);
-					drop[i].x = px - sz/2f; drop[i].y = py - sz/2f;
-					drop[i].alpha(sin > 0 ? 1f : 0.6f);
-					shine[i].size(1f);
-					shine[i].x = drop[i].x; shine[i].y = drop[i].y;
-					shine[i].alpha(sin > 0 ? 0.9f : 0.3f);
-				}
+				if (ch.sprite != null) ch.sprite.alpha(0f);
 			}
-
 			void stop(){
-				if (ch.sprite != null){
-					ch.sprite.alpha(ch.invisible > 0 ? 0.4f : 1f);
-				}
+				if (ch.sprite != null) ch.sprite.alpha(ch.invisible > 0 ? 0.4f : 1f);
 				killAndErase();
 			}
 		}
+
+		//제자리에서 생겼다 터지는 물거품 (거의 떠오르지 않음, 크기가 제각각)
+		private static final com.watabou.noosa.particles.Emitter.Factory IN_PLACE = new com.watabou.noosa.particles.Emitter.Factory() {
+			@Override
+			public void emit( com.watabou.noosa.particles.Emitter emitter, int index, float x, float y ) {
+				Speck s = (Speck) emitter.recycle(Speck.class);
+				s.reset(index, x, y, Speck.BUBBLE);
+				s.speed.set(com.watabou.utils.Random.Float(-1.5f, 1.5f), -com.watabou.utils.Random.Float(0.5f, 3f));
+				s.scale.set(com.watabou.utils.Random.Float(0.4f, 0.9f));
+			}
+		};
 
 		//몸 안쪽에서 생겼다가 금방 사라지는 작은 기포
 		private static final com.watabou.noosa.particles.Emitter.Factory FIZZ = new com.watabou.noosa.particles.Emitter.Factory() {
