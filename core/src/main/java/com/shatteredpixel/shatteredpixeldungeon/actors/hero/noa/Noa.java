@@ -158,7 +158,9 @@ public class Noa {
 		if (ch.isImmune(Chill.class)) return;
 		if (ch.buff(Frost.class) != null) return;
 		Chill chill = ch.buff(Chill.class);
-		if (chill != null && chill.cooldown() >= Chill.DURATION - 0.01f){
+		//[Manosaba] 냉기가 가득 찼는지 판정: 냉기는 매 턴 1씩 줄어들기 때문에,
+		//지난 턴에 가득 채웠어도 다음 턴에는 최대치보다 1 낮다. (예전에는 최대치 그대로인지 봐서 절대 얼지 않았음)
+		if (chill != null && chill.cooldown() >= Chill.DURATION - 1.01f){
 			if (!ch.isImmune(Frost.class)) Buff.affect(ch, Frost.class, Frost.DURATION);
 			return;
 		}
