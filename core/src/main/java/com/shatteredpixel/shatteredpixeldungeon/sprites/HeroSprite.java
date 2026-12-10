@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sherry.WitchForm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaWitchForm; //[Manosaba]
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
@@ -69,6 +70,11 @@ public class HeroSprite extends CharSprite {
 		if (cls == HeroClass.WARRIOR && hero != null && hero.heroClass == HeroClass.WARRIOR
 				&& hero.buff(HeroDisguise.class) == null && hero.buff(WitchForm.class) != null){
 			return Assets.Sprites.SHERRY_WITCH;
+		}
+		//[Manosaba] 노아가 마녀화 중이면 마녀화 시트
+		if (cls == HeroClass.MAGE && hero != null && hero.heroClass == HeroClass.MAGE
+				&& hero.buff(HeroDisguise.class) == null && hero.buff(NoaWitchForm.class) != null){
+			return Assets.Sprites.NOA_WITCH;
 		}
 		return cls.spritesheet();
 	}
@@ -226,6 +232,11 @@ public class HeroSprite extends CharSprite {
 		} else if (hero.heroClass == HeroClass.WARRIOR && hero.buff(WitchForm.class) != null){
 			//[Manosaba] 마녀화 중인 셰리 초상화
 			Image avatar = new Image( Assets.Sprites.SHERRY_WITCH );
+			avatar.frame( avatar.texture.uvRect( 1, 0, FRAME_WIDTH, SINGLE_ROW_HEIGHT ) );
+			return avatar;
+		} else if (hero.heroClass == HeroClass.MAGE && hero.buff(NoaWitchForm.class) != null){
+			//[Manosaba] 마녀화 중인 노아 초상화
+			Image avatar = new Image( Assets.Sprites.NOA_WITCH );
 			avatar.frame( avatar.texture.uvRect( 1, 0, FRAME_WIDTH, SINGLE_ROW_HEIGHT ) );
 			return avatar;
 		} else {

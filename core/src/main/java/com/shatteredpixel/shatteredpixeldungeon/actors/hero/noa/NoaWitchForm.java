@@ -133,6 +133,15 @@ public class NoaWitchForm extends Buff {
 		}
 	}
 
+	//[Manosaba] 마녀화 중에는 마녀화 스프라이트와 초상화로 바꿈 (셰리와 같은 방식)
+	@Override
+	public void fx( boolean on ) {
+		if (target instanceof Hero && target.sprite instanceof com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite){
+			((com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite) target.sprite).refreshSheet();
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateAvatar();
+		}
+	}
+
 	@Override
 	public int icon() {
 		return BuffIndicator.NOA_WITCH; //[Manosaba] 셰리 마녀화 아이콘을 흑백 반전
