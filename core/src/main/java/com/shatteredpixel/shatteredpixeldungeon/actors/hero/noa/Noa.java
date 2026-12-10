@@ -109,7 +109,9 @@ public class Noa {
 	}
 
 	public static boolean onWater( Char ch ){
-		return ch != null && ch.isAlive() && !ch.flying && Dungeon.level.water[ch.pos];
+		//[Manosaba] 저장 불러오기 중에는 층이 아직 없을 수 있음 (그때 버프가 붙으면서 불려도 튕기지 않게)
+		if (ch == null || Dungeon.level == null || ch.pos < 0 || ch.pos >= Dungeon.level.length()) return false;
+		return ch.isAlive() && !ch.flying && Dungeon.level.water[ch.pos];
 	}
 
 	// ===== 페인트 통 효과 (페인트 통, 강화된 마녀화에서 같이 씀) =====
