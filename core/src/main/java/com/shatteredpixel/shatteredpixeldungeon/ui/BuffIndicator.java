@@ -140,6 +140,7 @@ public class BuffIndicator extends Component {
 	public static final int WITCH_METER = 86; //마녀 수치 (금 간 하트)
 	public static final int NOA_WITCH   = 87; //[Manosaba] 노아 마녀화 (흰 바탕에 검은 얼굴, 색 반전)
 	public static final int SHERRY_FLUTTER_STRIKE = 88; //[Manosaba] 셰리 팔랑팔랑~ (칼 + 위 화살표)
+	public static final int NOA_COPY_DRAWING = 89; //[Manosaba] 노아 따라 그리기 대기 (특성 아이콘과 같은 파란 두루마리)
 
 	public static final int SIZE_SMALL  = 7;
 	public static final int SIZE_LARGE  = 16;

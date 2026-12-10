@@ -42,12 +42,12 @@ public class CopyDrawingTracker extends FlavourBuff {
 
 	@Override
 	public int icon() {
-		return BuffIndicator.GLYPH_RECALL;
+		return BuffIndicator.NOA_COPY_DRAWING; //[Manosaba] 따라 그리기 특성 아이콘과 같은 그림
 	}
 
 	@Override
 	public void tintIcon(Image icon) {
-		icon.hardlight(1f, 0.6f, 0.9f);
+		icon.resetColor(); //[Manosaba] 색을 입히지 않고 그림 색 그대로
 	}
 
 	@Override

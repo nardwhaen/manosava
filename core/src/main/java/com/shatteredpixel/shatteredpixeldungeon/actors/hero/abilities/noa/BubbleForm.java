@@ -127,7 +127,6 @@ public class BubbleForm extends ArmorAbility {
 				hero.sprite.showStatus(CharSprite.POSITIVE, "1");
 			}
 
-			if (target.sprite != null) target.sprite.emitter().burst(Speck.factory(Speck.BUBBLE), 2);
 			spend(TICK);
 			return true;
 		}
@@ -140,6 +139,22 @@ public class BubbleForm extends ArmorAbility {
 			if (target.buff(Bless.class) != null && target.buff(Bless.class).cooldown() <= 1.01f) target.buff(Bless.class).detach();
 			if (target.buff(Invisibility.class) != null && target.buff(Invisibility.class).cooldown() <= 1.01f) target.buff(Invisibility.class).detach();
 			if (target instanceof Hero && Dungeon.hero == target) GLog.i(Messages.get(BubbleForm.class, "ended"));
+		}
+
+		//[Manosaba] 물거품 상태인 동안 가만히 있어도 몸에서 거품이 계속 보글보글 올라옴
+		private transient com.watabou.noosa.particles.Emitter bubbles;
+
+		@Override
+		public void fx( boolean on ) {
+			if (on){
+				if (target.sprite != null && (bubbles == null || !bubbles.alive || bubbles.parent == null)){
+					bubbles = target.sprite.emitter();
+					if (bubbles != null) bubbles.pour(Speck.factory(Speck.BUBBLE), 0.12f);
+				}
+			} else if (bubbles != null){
+				bubbles.on = false;
+				bubbles = null;
+			}
 		}
 
 		@Override
