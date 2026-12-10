@@ -102,6 +102,15 @@ public class NoaWitchPower extends Buff implements ActionIndicator.Action {
 		}
 		points = 0;
 		Buff.affect(target, NoaWitchForm.class).set(NoaWitchForm.TURNS);
+		//[Manosaba] 마녀화 발동 연출: 발밑에서 검은 물감이 사방으로 튀고, 위로 솟은 검은 물방울이 떨어지며 화면이 잠깐 어둡게 번쩍임
+		if (target.sprite != null){
+			com.watabou.utils.PointF c = target.sprite.center();
+			com.shatteredpixel.shatteredpixeldungeon.effects.Splash.at(new com.watabou.utils.PointF(c.x, c.y + 5), 0x101014, 16);
+			com.shatteredpixel.shatteredpixeldungeon.effects.Splash.at(c, -1.5708f, 1.2f, 0x16161C, 10); //위쪽으로 솟구침 (라디안)
+			com.shatteredpixel.shatteredpixeldungeon.effects.Splash.at(c, 0xF0F0F5, 4);
+		}
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.flash(0x202024, false);
+		com.watabou.noosa.audio.Sample.INSTANCE.play(com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.WATER);
 		target.sprite.showStatus(CharSprite.NEGATIVE, Messages.get(this, "activated"));
 		WitchActionIndicator.clearAction(this);
 		GardenAction.refresh(target);

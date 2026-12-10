@@ -110,7 +110,14 @@ public class WitchPower extends Buff implements ActionIndicator.Action {
 			}
 		}
 
-		//TODO 이펙트: 마녀화 발동 연출 (아트 작업 때 추가)
+		//[Manosaba] 마녀화 발동 연출: 파란 조각이 사방으로 튀고 짙은 연기가 한 번 퍼지며 화면이 잠깐 파랗게 번쩍임
+		if (target.sprite != null){
+			com.shatteredpixel.shatteredpixeldungeon.effects.Splash.at(target.sprite.center(), 0x4A78FF, 14);
+			com.shatteredpixel.shatteredpixeldungeon.effects.Splash.at(target.sprite.center(), 0x1A2A66, 8);
+			target.sprite.emitter().burst(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.factory(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.SMOKE), 5);
+		}
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.flash(0x1E3A8A, false);
+		com.watabou.noosa.audio.Sample.INSTANCE.play(com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.CURSED);
 		target.sprite.showStatus(CharSprite.NEGATIVE, Messages.get(this, "activated"));
 
 		WitchActionIndicator.clearAction(this);
