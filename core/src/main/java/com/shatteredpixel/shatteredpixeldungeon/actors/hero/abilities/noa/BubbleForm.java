@@ -141,21 +141,70 @@ public class BubbleForm extends ArmorAbility {
 			if (target instanceof Hero && Dungeon.hero == target) GLog.i(Messages.get(BubbleForm.class, "ended"));
 		}
 
-		//[Manosaba] 물거품 상태인 동안 가만히 있어도 몸에서 거품이 계속 보글보글 올라옴
+		//[Manosaba] 물거품 상태인 동안 노아 몸 자체가 물거품처럼 보이게:
+		// 1) 몸을 물빛으로 물들이고 조금 투명하게 (매 프레임 다시 칠해서 피격 깜빡임 뒤에도 유지)
+		// 2) 몸 안쪽에서 작은 기포가 계속 보글보글 생겼다 사라짐
+		// 3) 큰 거품도 가끔 몸에서 떠오름
+		private transient com.watabou.noosa.particles.Emitter fizz;
 		private transient com.watabou.noosa.particles.Emitter bubbles;
+		private transient BubbleBody body;
 
 		@Override
 		public void fx( boolean on ) {
 			if (on){
-				if (target.sprite != null && (bubbles == null || !bubbles.alive || bubbles.parent == null)){
-					bubbles = target.sprite.emitter();
-					if (bubbles != null) bubbles.pour(Speck.factory(Speck.BUBBLE), 0.12f);
+				if (target.sprite == null || target.sprite.parent == null) return;
+				if (body == null || body.parent == null){
+					body = new BubbleBody(target);
+					target.sprite.parent.add(body);
 				}
-			} else if (bubbles != null){
-				bubbles.on = false;
-				bubbles = null;
+				if (fizz == null || !fizz.alive || fizz.parent == null){
+					fizz = target.sprite.emitter();
+					if (fizz != null) fizz.pour(FIZZ, 0.03f);
+				}
+				if (bubbles == null || !bubbles.alive || bubbles.parent == null){
+					bubbles = target.sprite.emitter();
+					if (bubbles != null) bubbles.pour(Speck.factory(Speck.BUBBLE), 0.35f);
+				}
+			} else {
+				if (fizz != null){ fizz.on = false; fizz = null; }
+				if (bubbles != null){ bubbles.on = false; bubbles = null; }
+				if (body != null){ body.stop(); body = null; }
 			}
 		}
+
+		//몸을 물빛으로 칠하는 보이지 않는 도우미
+		private static class BubbleBody extends com.watabou.noosa.Gizmo {
+			private final Char ch;
+			private float time = 0;
+			BubbleBody( Char ch ){ this.ch = ch; }
+			@Override
+			public void update() {
+				super.update();
+				if (ch.sprite == null) return;
+				time += com.watabou.noosa.Game.elapsed;
+				//물결처럼 살짝 일렁이는 물빛
+				float wave = 0.5f + 0.08f * (float)Math.sin(time * 6f);
+				ch.sprite.tint(0.45f, 0.85f, 1f, wave);
+				if (ch.sprite.alpha() > 0.8f) ch.sprite.alpha(0.8f);
+			}
+			void stop(){
+				if (ch.sprite != null){
+					ch.sprite.resetColor();
+					if (ch.invisible <= 0) ch.sprite.alpha(1f);
+				}
+				killAndErase();
+			}
+		}
+
+		//몸 안쪽에서 생겼다가 금방 사라지는 작은 기포
+		private static final com.watabou.noosa.particles.Emitter.Factory FIZZ = new com.watabou.noosa.particles.Emitter.Factory() {
+			@Override
+			public void emit( com.watabou.noosa.particles.Emitter emitter, int index, float x, float y ) {
+				com.watabou.noosa.particles.PixelParticle p = emitter.recycle(com.watabou.noosa.particles.PixelParticle.Shrinking.class);
+				p.reset(x, y, com.watabou.utils.Random.oneOf(0xFFFFFF, 0xC8F0FF, 0x9FDCFF), com.watabou.utils.Random.Float(1f, 2f), com.watabou.utils.Random.Float(0.3f, 0.7f));
+				p.speed.set(com.watabou.utils.Random.Float(-2f, 2f), -com.watabou.utils.Random.Float(4f, 10f));
+			}
+		};
 
 		@Override
 		public int icon() {
