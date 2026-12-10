@@ -51,7 +51,7 @@ public class FlutterStrike extends Buff {
 
 	@Override
 	public int icon() {
-		return BuffIndicator.MOMENTUM; //TODO 전용 아이콘
+		return BuffIndicator.SHERRY_FLUTTER_STRIKE; //[Manosaba] 팔랑팔랑~ 전용 아이콘
 	}
 
 	@Override
