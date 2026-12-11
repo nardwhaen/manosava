@@ -134,7 +134,7 @@ public class NoaPortals extends NoaMarkBlob {
 						body = piece(0, p.x, p.y);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(body);
 					}
-					//아래가 벽이면 문 칸 위에 좁은 문 조각 + 턱(212)이 벽층에 덮임
+					//아래가 벽이면 원래 게임은 문 앞에 가로 벽 턱(212)을 덮음 → 위가 바닥일 땐 정면 문 전체(6번)로 그 턱까지 가림
 					if (wallBelow){
 						cellWall = piece(wallAbove ? 5 : 6, p.x, p.y);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(cellWall);
