@@ -58,9 +58,7 @@ public class Praise extends ArmorAbility {
 			case 3: bubble = 7; break;
 			case 4: bubble = 10; break;
 		}
-		if (bubble > 0){
-			Buff.affect(hero, Swiftthistle.TimeBubble.class).reset(bubble);
-		}
+		final int bubbleTurns = bubble; //[Manosaba] 시간 방울은 연출이 끝난 뒤에 줌 (아래)
 
 		//[Manosaba] 칭찬을 떠올리는 연출: 머리 위에 느낌표가 잠깐 뜨고 하트가 퐁퐁 올라옴
 		hero.sprite.operate(hero.pos);
@@ -81,7 +79,25 @@ public class Praise extends ArmorAbility {
 
 		armor.charge -= chargeUse(hero);
 		armor.updateQuickslot();
-		hero.spendAndNext(1f);
+
+		//[Manosaba] 느낌표·하트가 시간 방울에 가려지지 않게, 연출을 먼저 보여 준 뒤 시간 방울을 주고 턴을 넘김
+		hero.busy();
+		final Hero h = hero;
+		spr.parent.add(new com.watabou.noosa.Gizmo(){
+			float t = 0;
+			@Override
+			public void update() {
+				super.update();
+				t += com.watabou.noosa.Game.elapsed;
+				if (t > 0.7f){
+					killAndErase();
+					if (bubbleTurns > 0){
+						Buff.affect(h, Swiftthistle.TimeBubble.class).reset(bubbleTurns);
+					}
+					h.spendAndNext(1f);
+				}
+			}
+		});
 	}
 
 	@Override
