@@ -123,7 +123,7 @@ public class NoaPortals extends NoaMarkBlob {
 						bottom.frame(film.get(2)); bottom.x = p.x; bottom.y = p.y;
 						g.add(top); g.add(bottom);
 					} else {
-						//[Manosaba] 모든 층 공통: 원래 문 위에 무지개 문(감옥 문 모양)을 덮어 그림
+						//[Manosaba] 모든 층 공통: 원래 문 위에 무지개 문(1층 하수도 문 모양)을 덮어 그림
 						com.watabou.noosa.Image door = new com.watabou.noosa.Image(TEXTURE);
 						door.frame(film.get(0)); door.x = p.x; door.y = p.y;
 						g.add(door);
