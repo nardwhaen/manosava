@@ -87,7 +87,7 @@ public class NoaPortals extends NoaMarkBlob {
 
 	private class PortalOverlay extends com.watabou.noosa.Group {
 		//[Manosaba] 원래 문 그림과 똑같은 자리·층에 무지개 판을 그림 (지형층 = 문 칸 본체, 벽층 = 문 윗머리·옆문 조각)
-		// noa_portal.png 칸: 0 정면문(위가 바닥) 1 정면문(위가 벽) 2 문 윗머리(위 칸이 바닥) 3 위 벽 칸의 좁은 문(아래가 바닥)
+		// noa_portal.png 칸: 0 정면문(위가 바닥) 1 (안 씀) 2 문 윗머리(위 칸이 바닥) 3 위 벽 칸의 좁은 문(아래가 바닥)
 		//                  4 위 벽 칸의 좁은 문(아래도 벽) 5 문 칸의 좁은 문 아랫부분(위가 벽) 6 같은 것(위가 바닥)
 		private final com.watabou.utils.SparseArray<com.watabou.noosa.Image[]> shown = new com.watabou.utils.SparseArray<>();
 		private final com.watabou.noosa.TextureFilm film;
@@ -129,10 +129,13 @@ public class NoaPortals extends NoaMarkBlob {
 					boolean wallBelow = cell + w < Dungeon.level.length()
 							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell + w]);
 					com.watabou.noosa.Image body = null, cellWall = null, aboveWall;
-					if (!wallBelow){
-						body = piece(wallAbove ? 1 : 0, p.x, p.y);
+					//원래 게임 규칙: 위가 벽이면 문 칸은 돌바닥(116)이라 본체 없음, 위가 바닥이면 정면 나무문(112)
+					if (!wallAbove){
+						body = piece(0, p.x, p.y);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(body);
-					} else {
+					}
+					//아래가 벽이면 문 칸 위에 좁은 문 조각 + 턱(212)이 벽층에 덮임
+					if (wallBelow){
 						cellWall = piece(wallAbove ? 5 : 6, p.x, p.y);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(cellWall);
 					}
