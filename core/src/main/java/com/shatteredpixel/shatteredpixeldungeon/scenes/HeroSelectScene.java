@@ -159,6 +159,7 @@ public class HeroSelectScene extends PixelScene {
 				Dungeon.daily = Dungeon.dailyReplay = false;
 				Dungeon.initSeed();
 				ActionIndicator.clearAction();
+				com.shatteredpixel.shatteredpixeldungeon.ui.WitchActionIndicator.clearAction(); //[Manosaba] 이전 게임의 마녀화 버튼이 남지 않게
 				InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 
 				Game.switchScene( InterlevelScene.class );
@@ -759,6 +760,7 @@ public class HeroSelectScene extends PixelScene {
 								Dungeon.daily = true;
 								Dungeon.initSeed();
 								ActionIndicator.clearAction();
+								com.shatteredpixel.shatteredpixeldungeon.ui.WitchActionIndicator.clearAction(); //[Manosaba] 이전 게임의 마녀화 버튼이 남지 않게
 								InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 
 								Game.switchScene( InterlevelScene.class );

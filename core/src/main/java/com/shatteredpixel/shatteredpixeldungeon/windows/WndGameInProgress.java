@@ -123,6 +123,7 @@ public class WndGameInProgress extends Window {
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
 				ActionIndicator.clearAction();
+				com.shatteredpixel.shatteredpixeldungeon.ui.WitchActionIndicator.clearAction(); //[Manosaba] 이전 게임의 마녀화 버튼이 남지 않게
 				InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
 				ShatteredPixelDungeon.switchScene(InterlevelScene.class);
 			}
