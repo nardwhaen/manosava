@@ -75,7 +75,7 @@ public class NoaPortals extends NoaMarkBlob {
 
 	//[Manosaba] 포탈 모습: 기본 나무문 대신 노아가 그린 문으로 덮어 그림 + 무지개 반짝이
 	// - 정면 벽(아래가 열린 칸): 벽돌 위에 무지개 물감이 흐르는 아치 문 (effects/noa_portal.png 0번 칸)
-	// - 옆 벽(아래가 벽): 길쭉한 문을 산 모양 지그재그 무지개로 (1번 = 위 벽 칸에 걸친 윗부분, 2번 = 문 칸의 아랫부분)
+	// - 세로 벽(위아래가 벽): 길쭉한 문을 산 모양 지그재그 무지개로 (1번 = 위 벽 칸에 걸친 윗부분, 2번 = 문 칸의 아랫부분)
 	// - 누가 문 위에 서서 열린 문이 되면 덮개를 숨겨 원래 열린 문이 보이게 함
 	public static final String TEXTURE = "effects/noa_portal.png";
 
@@ -112,8 +112,10 @@ public class NoaPortals extends NoaMarkBlob {
 				if (g == null){
 					g = new com.watabou.noosa.Group();
 					com.watabou.utils.PointF p = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.tileToWorld(cell);
-					boolean side = cell + w < Dungeon.level.length()
-							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell + w]);
+					//위아래가 모두 벽인 세로 벽에서만 옆에서 본 길쭉한 문으로 그림 (위가 바닥인 아래쪽 벽 등은 정면 문으로 덮음)
+					boolean side = cell + w < Dungeon.level.length() && cell - w >= 0
+							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell + w])
+							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell - w]);
 					if (side){
 						com.watabou.noosa.Image top = new com.watabou.noosa.Image(TEXTURE);
 						top.frame(film.get(1)); top.x = p.x; top.y = p.y - 16;
@@ -146,9 +148,10 @@ public class NoaPortals extends NoaMarkBlob {
 			pp.reset(x, y - 4, COLORS[com.watabou.utils.Random.Int(COLORS.length)], 1.5f, com.watabou.utils.Random.Float(0.5f, 1f));
 			pp.speed.set(com.watabou.utils.Random.Float(-3f, 3f), com.watabou.utils.Random.Float(-5f, 1f));
 		}
+		//빛 섞기를 켜면 같은 묶음에 든 문 그림까지 하얗게 바래서 끔
 		@Override
 		public boolean lightMode() {
-			return true;
+			return false;
 		}
 	};
 
