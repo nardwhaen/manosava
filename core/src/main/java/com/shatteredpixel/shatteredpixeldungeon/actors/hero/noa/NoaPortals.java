@@ -123,13 +123,10 @@ public class NoaPortals extends NoaMarkBlob {
 						bottom.frame(film.get(2)); bottom.x = p.x; bottom.y = p.y;
 						g.add(top); g.add(bottom);
 					} else {
-						//원래 나무문을 가리도록 지금 층의 벽돌 벽을 먼저 깔고 그 위에 그린 문
-						com.watabou.noosa.Image wall = new com.watabou.noosa.Image(Dungeon.level.tilesTex());
-						wall.frame(new com.watabou.noosa.TextureFilm(wall.texture, 16, 16).get(com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.RAISED_WALL));
-						wall.x = p.x; wall.y = p.y;
+						//[Manosaba] 모든 층 공통: 원래 문 위에 무지개 문(감옥 문 모양)을 덮어 그림
 						com.watabou.noosa.Image door = new com.watabou.noosa.Image(TEXTURE);
 						door.frame(film.get(0)); door.x = p.x; door.y = p.y;
-						g.add(wall); g.add(door);
+						g.add(door);
 					}
 					shown.put(cell, g);
 					add(g);
