@@ -1219,6 +1219,17 @@ public class GameScene extends PixelScene {
 		if (scene != null) scene.healthIndicators.add(indicator);
 	}
 	
+	//[Manosaba] 노아 포탈 그림을 원래 문과 같은 층(지형층 / 벽층)에 붙임 → 벽·벽 윗부분이 그림을 자연스럽게 가림
+	public static void addTerrainVisual( Gizmo g ){
+		if (scene == null) return;
+		scene.customTerrain.add( g );
+	}
+
+	public static void addWallVisual( Gizmo g ){
+		if (scene == null) return;
+		scene.customWalls.add( g );
+	}
+
 	public static void add( CustomTilemap t, boolean wall ){
 		if (scene == null) return;
 		if (wall){

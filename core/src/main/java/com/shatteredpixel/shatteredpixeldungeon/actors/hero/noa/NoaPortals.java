@@ -74,8 +74,7 @@ public class NoaPortals extends NoaMarkBlob {
 	}
 
 	//[Manosaba] 포탈 모습: 기본 나무문 대신 노아가 그린 문으로 덮어 그림 + 무지개 반짝이
-	// - 정면 벽(아래가 열린 칸): 벽돌 위에 무지개 물감이 흐르는 아치 문 (effects/noa_portal.png 0번 칸)
-	// - 세로 벽(위아래가 벽): 길쭉한 문을 산 모양 지그재그 무지개로 (1번 = 위 벽 칸에 걸친 윗부분, 2번 = 문 칸의 아랫부분)
+	// - 원래 나무문이 그려지는 칸·층과 똑같이 무지개 문 조각을 그려서 벽 뒤에 자연스럽게 들어가게 함 (PortalOverlay 참고)
 	// - 누가 문 위에 서서 열린 문이 되면 덮개를 숨겨 원래 열린 문이 보이게 함
 	public static final String TEXTURE = "effects/noa_portal.png";
 
@@ -87,11 +86,26 @@ public class NoaPortals extends NoaMarkBlob {
 	}
 
 	private class PortalOverlay extends com.watabou.noosa.Group {
-		private final com.watabou.utils.SparseArray<com.watabou.noosa.Group> shown = new com.watabou.utils.SparseArray<>();
+		//[Manosaba] 원래 문 그림과 똑같은 자리·층에 무지개 판을 그림 (지형층 = 문 칸 본체, 벽층 = 문 윗머리·옆문 조각)
+		// noa_portal.png 칸: 0 정면문(위가 바닥) 1 정면문(위가 벽) 2 문 윗머리(위 칸이 바닥) 3 위 벽 칸의 좁은 문(아래가 바닥)
+		//                  4 위 벽 칸의 좁은 문(아래도 벽) 5 문 칸의 좁은 문 아랫부분(위가 벽) 6 같은 것(위가 바닥)
+		private final com.watabou.utils.SparseArray<com.watabou.noosa.Image[]> shown = new com.watabou.utils.SparseArray<>();
 		private final com.watabou.noosa.TextureFilm film;
 		{
 			com.watabou.noosa.Image probe = new com.watabou.noosa.Image(TEXTURE);
 			film = new com.watabou.noosa.TextureFilm(probe.texture, 16, 16);
+		}
+
+		private com.watabou.noosa.Image piece(int frame, float x, float y){
+			com.watabou.noosa.Image img = new com.watabou.noosa.Image(TEXTURE);
+			img.frame(film.get(frame)); img.x = x; img.y = y;
+			return img;
+		}
+
+		private void removeCell(int cell){
+			com.watabou.noosa.Image[] parts = shown.get(cell);
+			if (parts != null) for (com.watabou.noosa.Image im : parts) if (im != null) im.killAndErase();
+			shown.remove(cell);
 		}
 
 		@Override
@@ -100,42 +114,42 @@ public class NoaPortals extends NoaMarkBlob {
 			if (Dungeon.level == null || cur == null) return;
 			int w = Dungeon.level.width();
 			for (int cell : shown.keyArray()){
-				if (cell >= cur.length || cur[cell] <= 0 || Dungeon.level.map[cell] != Terrain.DOOR){
-					shown.get(cell).killAndErase();
-					shown.remove(cell);
+				if (volume <= 0 || cell >= cur.length || cur[cell] <= 0 || Dungeon.level.map[cell] != Terrain.DOOR){
+					removeCell(cell);
 				}
 			}
 			if (volume <= 0) return;
 			for (int cell = 0; cell < cur.length; cell++){
 				if (cur[cell] <= 0 || Dungeon.level.map[cell] != Terrain.DOOR) continue;
-				com.watabou.noosa.Group g = shown.get(cell);
-				if (g == null){
-					g = new com.watabou.noosa.Group();
+				com.watabou.noosa.Image[] parts = shown.get(cell);
+				if (parts == null){
 					com.watabou.utils.PointF p = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.tileToWorld(cell);
-					//위아래가 모두 벽인 세로 벽에서만 옆에서 본 길쭉한 문으로 그림 (위가 바닥인 아래쪽 벽 등은 정면 문으로 덮음)
-					boolean side = cell + w < Dungeon.level.length() && cell - w >= 0
-							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell + w])
+					boolean wallAbove = cell - w >= 0
 							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell - w]);
-					if (side){
-						com.watabou.noosa.Image top = new com.watabou.noosa.Image(TEXTURE);
-						top.frame(film.get(1)); top.x = p.x; top.y = p.y - 16;
-						com.watabou.noosa.Image bottom = new com.watabou.noosa.Image(TEXTURE);
-						bottom.frame(film.get(2)); bottom.x = p.x; bottom.y = p.y;
-						g.add(top); g.add(bottom);
+					boolean wallBelow = cell + w < Dungeon.level.length()
+							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell + w]);
+					com.watabou.noosa.Image body = null, cellWall = null, aboveWall;
+					if (!wallBelow){
+						body = piece(wallAbove ? 1 : 0, p.x, p.y);
+						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(body);
 					} else {
-						//[Manosaba] 모든 층 공통: 원래 문 위에 무지개 문(1층 하수도 문 모양)을 덮어 그림
-						com.watabou.noosa.Image door = new com.watabou.noosa.Image(TEXTURE);
-						door.frame(film.get(0)); door.x = p.x; door.y = p.y;
-						//[Manosaba] 문 윗부분(윗칸 아래쪽 4픽셀)도 무지개로 덮어서 원래 나무문 윗머리가 안 보이게
-						com.watabou.noosa.Image doorTop = new com.watabou.noosa.Image(TEXTURE);
-						doorTop.frame(film.get(3)); doorTop.x = p.x; doorTop.y = p.y - 16;
-						g.add(door); g.add(doorTop);
+						cellWall = piece(wallAbove ? 5 : 6, p.x, p.y);
+						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(cellWall);
 					}
-					shown.put(cell, g);
-					add(g);
+					aboveWall = piece(wallAbove ? (wallBelow ? 4 : 3) : 2, p.x, p.y - 16);
+					com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(aboveWall);
+					parts = new com.watabou.noosa.Image[]{body, cellWall, aboveWall};
+					shown.put(cell, parts);
 				}
-				g.visible = Dungeon.level.visited[cell] || Dungeon.level.heroFOV[cell];
+				boolean vis = Dungeon.level.visited[cell] || Dungeon.level.heroFOV[cell];
+				for (com.watabou.noosa.Image im : parts) if (im != null) im.visible = vis;
 			}
+		}
+
+		@Override
+		public void destroy() {
+			for (int cell : shown.keyArray()) removeCell(cell);
+			super.destroy();
 		}
 	}
 
