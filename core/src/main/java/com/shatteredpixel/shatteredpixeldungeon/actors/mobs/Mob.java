@@ -489,7 +489,7 @@ public abstract class Mob extends Char {
 				return null;
 			} else {
 				//go after the closest potential enemy, preferring enemies that can be reached/attacked, and the hero if two are equidistant
-				PathFinder.buildDistanceMap(pos, Dungeon.findPassable(this, Dungeon.level.passable, fieldOfView, true));
+				PathFinder.buildDistanceMap(pos, Dungeon.findPassable(this, com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaPortals.passableFor(this), fieldOfView /*[Manosaba] 노아 포탈은 적에게 벽*/, true));
 				Char closest = null;
 				int closestDist = Integer.MAX_VALUE;
 
@@ -577,6 +577,10 @@ public abstract class Mob extends Char {
 	}
 
 	private boolean cellIsPathable( int cell ){
+		//[Manosaba] 노아가 그린 포탈 문은 적에게는 벽처럼 막힘 (영웅·아군만 지나감)
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaPortals.blocks(this, cell)){
+			return false;
+		}
 		if (!Dungeon.level.passable[cell]){
 			if (flying || buff(Amok.class) != null){
 				if (!Dungeon.level.avoid[cell]){
@@ -687,13 +691,13 @@ public abstract class Mob extends Char {
 			//generate a new path
 			if (newPath) {
 				//If we aren't hunting, always take a full path
-				PathFinder.Path full = Dungeon.findPath(this, target, Dungeon.level.passable, fieldOfView, true);
+				PathFinder.Path full = Dungeon.findPath(this, target, com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaPortals.passableFor(this), fieldOfView /*[Manosaba] 노아 포탈은 적에게 벽*/, true);
 				if (state != HUNTING && state != INVESTIGATING){
 					path = full;
 				} else {
 					//otherwise, check if other characters are forcing us to take a very slow route
 					// and don't try to go around them yet in response, basically assume their blockage is temporary
-					PathFinder.Path ignoreChars = Dungeon.findPath(this, target, Dungeon.level.passable, fieldOfView, false);
+					PathFinder.Path ignoreChars = Dungeon.findPath(this, target, com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaPortals.passableFor(this), fieldOfView /*[Manosaba] 노아 포탈은 적에게 벽*/, false);
 					if (ignoreChars != null && (full == null || full.size() > 2*ignoreChars.size())){
 						//check if first cell of shorter path is valid. If it is, use new shorter path. Otherwise do nothing and wait.
 						path = ignoreChars;
@@ -725,7 +729,7 @@ public abstract class Mob extends Char {
 			return false;
 		}
 		
-		int step = Dungeon.flee( this, target, Dungeon.level.passable, fieldOfView, true );
+		int step = Dungeon.flee( this, target, com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaPortals.passableFor(this), fieldOfView /*[Manosaba] 노아 포탈은 적에게 벽*/, true );
 		if (step != -1) {
 			move( step );
 			return true;

@@ -36,6 +36,29 @@ public class NoaPortals extends NoaMarkBlob {
 
 	private int counter = 0;
 
+	//[Manosaba] 포탈 칸은 영웅·아군이 아닌 캐릭터에게 벽 판정
+	public static boolean blocks( com.shatteredpixel.shatteredpixeldungeon.actors.Char ch, int cell ){
+		if (ch == null || ch == Dungeon.hero || ch.alignment == com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ALLY) return false;
+		NoaPortals p = Noa.blob(NoaPortals.class);
+		return p != null && p.volume > 0 && cell >= 0 && cell < p.cur.length && p.cur[cell] > 0;
+	}
+
+	//적 길찾기용 통행 지도: 포탈 칸을 막은 사본 (포탈이 없거나 아군이면 원래 지도 그대로)
+	public static boolean[] passableFor( com.shatteredpixel.shatteredpixeldungeon.actors.Char ch ){
+		boolean[] pass = Dungeon.level.passable;
+		if (ch == null || ch == Dungeon.hero || ch.alignment == com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ALLY) return pass;
+		NoaPortals p = Noa.blob(NoaPortals.class);
+		if (p == null || p.volume <= 0) return pass;
+		boolean[] copy = null;
+		for (int c = 0; c < p.cur.length && c < pass.length; c++){
+			if (p.cur[c] > 0 && pass[c]){
+				if (copy == null) copy = pass.clone();
+				copy[c] = false;
+			}
+		}
+		return copy == null ? pass : copy;
+	}
+
 	public int count(){
 		int n = 0;
 		for (int c = 0; c < Dungeon.level.length(); c++) if (get(c) > 0) n++;
