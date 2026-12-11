@@ -171,7 +171,8 @@ public class NoaPortals extends NoaMarkBlob {
 						int[] m = Dungeon.level.map;
 						int WALL = Terrain.WALL;
 						int l = cell - 1, r = cell + 1, up = cell - w;
-						tile(list, false, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.getRaisedWallTile(WALL, cell, m[r], m[cell + w], m[l]), cell);
+						//문 칸 바탕은 이 층의 원래 정면 문 타일(아래 4줄이 바닥 턱) → 옆 나무문처럼 문 아래에 빈 공간이 보여 떠 보이지 않음
+						tile(list, false, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.RAISED_DOOR, cell);
 						if (com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[l]) && l - 1 >= 0)
 							tile(list, false, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.getRaisedWallTile(m[l], l, WALL, m[l + w], m[l - 1]), l);
 						if (com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[r]) && r + 1 < m.length)
