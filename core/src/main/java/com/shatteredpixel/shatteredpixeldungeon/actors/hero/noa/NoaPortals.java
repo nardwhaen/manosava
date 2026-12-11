@@ -89,6 +89,7 @@ public class NoaPortals extends NoaMarkBlob {
 		//[Manosaba] 원래 문 그림과 똑같은 자리·층에 무지개 판을 그림 (지형층 = 문 칸 본체, 벽층 = 문 윗머리·옆문 조각)
 		// noa_portal.png 칸: 0 정면문(위가 바닥) 1 (안 씀) 2 문 윗머리(위 칸이 바닥) 3 위 벽 칸의 좁은 문(아래가 바닥)
 		//                  4 위 벽 칸의 좁은 문(아래도 벽) 5 문 칸의 좁은 문 아랫부분(위가 벽) 6 벽 턱 윗선까지 오는 짧은 정면 문(위가 바닥, 아래가 벽) 7 그 문의 윗머리
+		//                  8 윗벽(위가 벽, 아래가 바닥)일 때 벽면에 그리는 정면 문
 		private final com.watabou.utils.SparseArray<com.watabou.noosa.Image[]> shown = new com.watabou.utils.SparseArray<>();
 		private final com.watabou.noosa.TextureFilm film;
 		{
@@ -100,6 +101,18 @@ public class NoaPortals extends NoaMarkBlob {
 			com.watabou.noosa.Image img = new com.watabou.noosa.Image(TEXTURE);
 			img.frame(film.get(frame)); img.x = x; img.y = y;
 			return img;
+		}
+
+		//이 층 타일셋의 타일 한 칸을 지형층(wall=false) 또는 벽층(wall=true)에 그림
+		private void tile(java.util.ArrayList<com.watabou.noosa.Image> list, boolean wall, int visual, int pos){
+			if (visual < 0) return;
+			com.watabou.noosa.Image img = new com.watabou.noosa.Image(Dungeon.level.tilesTex());
+			img.frame(new com.watabou.noosa.TextureFilm(img.texture, 16, 16).get(visual));
+			com.watabou.utils.PointF tp = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.tileToWorld(pos);
+			img.x = tp.x; img.y = tp.y;
+			if (wall) com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(img);
+			else com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(img);
+			list.add(img);
 		}
 
 		private void removeCell(int cell){
@@ -128,20 +141,47 @@ public class NoaPortals extends NoaMarkBlob {
 							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell - w]);
 					boolean wallBelow = cell + w < Dungeon.level.length()
 							&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(Dungeon.level.map[cell + w]);
-					com.watabou.noosa.Image body = null, cellWall = null, aboveWall;
-					//원래 게임 규칙: 위가 벽이면 문 칸은 돌바닥(116)이라 본체 없음, 위가 바닥이면 정면 나무문(112)
-					if (!wallAbove){
-						body = piece(0, p.x, p.y);
-						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(body);
+					java.util.ArrayList<com.watabou.noosa.Image> list = new java.util.ArrayList<>();
+					if (wallAbove && !wallBelow){
+						//[Manosaba] 윗벽: 원래 게임은 옆에서 본 좁은 문이 되지만, 문 칸을 벽으로 친 모습을 다시 그리고 그 벽면에 정면 무지개 문을 그림
+						// (문 때문에 생기는 옆 벽 모서리·윗칸 문틀도 벽으로 덮음)
+						int[] m = Dungeon.level.map;
+						int WALL = Terrain.WALL;
+						int l = cell - 1, r = cell + 1, up = cell - w;
+						tile(list, false, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.getRaisedWallTile(WALL, cell, m[r], m[cell + w], m[l]), cell);
+						if (com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[l]) && l - 1 >= 0)
+							tile(list, false, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.getRaisedWallTile(m[l], l, WALL, m[l + w], m[l - 1]), l);
+						if (com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[r]) && r + 1 < m.length)
+							tile(list, false, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.getRaisedWallTile(m[r], r, m[r + 1], m[r + w], WALL), r);
+						tile(list, true, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.stitchInternalWallTile(m[up], m[up + 1], m[r], WALL, m[l], m[up - 1]), up);
+						int ul = up - 1, ur = up + 1;
+						if (ul - 1 >= 0 && com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[ul])
+								&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[l]))
+							tile(list, true, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.stitchInternalWallTile(m[ul], m[up], WALL, m[l], m[l - 1], m[ul - 1]), ul);
+						if (ur + 1 < m.length && com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[ur])
+								&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[r]))
+							tile(list, true, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.stitchInternalWallTile(m[ur], m[ur + 1], m[r + 1], m[r], WALL, m[up]), ur);
+						com.watabou.noosa.Image door = piece(8, p.x, p.y);
+						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(door);
+						list.add(door);
+					} else {
+						//원래 게임 규칙: 위가 벽이면 문 칸은 돌바닥(116)이라 본체 없음, 위가 바닥이면 정면 나무문(112)
+						if (!wallAbove){
+							com.watabou.noosa.Image body = piece(0, p.x, p.y);
+							com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(body);
+							list.add(body);
+						}
+						//아래가 벽이면 원래 게임은 문 앞에 가로 벽 턱(212)을 덮음 → 위가 바닥일 땐 벽 턱 윗선까지 오는 짧은 정면 문(6번 + 윗머리 7번)으로 그림
+						if (wallBelow){
+							com.watabou.noosa.Image cellWall = piece(wallAbove ? 5 : 6, p.x, p.y);
+							com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(cellWall);
+							list.add(cellWall);
+						}
+						com.watabou.noosa.Image aboveWall = piece(wallAbove ? (wallBelow ? 4 : 3) : (wallBelow ? 7 : 2), p.x, p.y - 16);
+						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(aboveWall);
+						list.add(aboveWall);
 					}
-					//아래가 벽이면 원래 게임은 문 앞에 가로 벽 턱(212)을 덮음 → 위가 바닥일 땐 벽 턱 윗선까지 오는 짧은 정면 문(6번 + 윗머리 7번)으로 그림
-					if (wallBelow){
-						cellWall = piece(wallAbove ? 5 : 6, p.x, p.y);
-						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(cellWall);
-					}
-					aboveWall = piece(wallAbove ? (wallBelow ? 4 : 3) : (wallBelow ? 7 : 2), p.x, p.y - 16);
-					com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(aboveWall);
-					parts = new com.watabou.noosa.Image[]{body, cellWall, aboveWall};
+					parts = list.toArray(new com.watabou.noosa.Image[0]);
 					shown.put(cell, parts);
 				}
 				boolean vis = Dungeon.level.visited[cell] || Dungeon.level.heroFOV[cell];
