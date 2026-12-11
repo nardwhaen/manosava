@@ -263,6 +263,18 @@ public class Hero extends Char {
 		visibleEnemies = new ArrayList<>();
 	}
 	
+	//[Manosaba] 테스트용 시드: 바로 목표 레벨까지 올림 (레벨업할 때처럼 정확성·회피 +1씩, 체력 가득)
+	public void manosabaTestLevel( int target ){
+		while (lvl < target && lvl < MAX_LEVEL){
+			lvl++;
+			attackSkill++;
+			defenseSkill++;
+		}
+		exp = 0;
+		updateHT( true );
+		HP = HT;
+	}
+
 	public void updateHT( boolean boostHP ){
 		int curHT = HT;
 		

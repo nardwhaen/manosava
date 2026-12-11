@@ -152,6 +152,11 @@ public enum HeroClass {
 				break;
 		}
 
+		//[Manosaba] 테스트용 시드: 30레벨로 시작 (레벨업할 때처럼 정확성·회피도 올리고 체력은 가득)
+		if (isSherryTestSeed()){
+			hero.manosabaTestLevel(30);
+		}
+
 		if (SPDSettings.quickslotWaterskin()) {
 			for (int s = 0; s < QuickSlot.SIZE; s++) {
 				if (Dungeon.quickslot.getItem(s) == null) {
