@@ -88,7 +88,7 @@ public class NoaPortals extends NoaMarkBlob {
 	private class PortalOverlay extends com.watabou.noosa.Group {
 		//[Manosaba] 원래 문 그림과 똑같은 자리·층에 무지개 판을 그림 (지형층 = 문 칸 본체, 벽층 = 문 윗머리·옆문 조각)
 		// noa_portal.png 칸: 0 정면문(위가 바닥) 1 (안 씀) 2 문 윗머리(위 칸이 바닥) 3 위 벽 칸의 좁은 문(아래가 바닥)
-		//                  4 위 벽 칸의 좁은 문(아래도 벽) 5 문 칸의 좁은 문 아랫부분(위가 벽) 6 같은 것(위가 바닥)
+		//                  4 위 벽 칸의 좁은 문(아래도 벽) 5 문 칸의 좁은 문 아랫부분(위가 벽) 6 벽 턱 윗선까지 오는 짧은 정면 문(위가 바닥, 아래가 벽) 7 그 문의 윗머리
 		private final com.watabou.utils.SparseArray<com.watabou.noosa.Image[]> shown = new com.watabou.utils.SparseArray<>();
 		private final com.watabou.noosa.TextureFilm film;
 		{
@@ -134,12 +134,12 @@ public class NoaPortals extends NoaMarkBlob {
 						body = piece(0, p.x, p.y);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(body);
 					}
-					//아래가 벽이면 원래 게임은 문 앞에 가로 벽 턱(212)을 덮음 → 위가 바닥일 땐 정면 문 전체(6번)로 그 턱까지 가림
+					//아래가 벽이면 원래 게임은 문 앞에 가로 벽 턱(212)을 덮음 → 위가 바닥일 땐 벽 턱 윗선까지 오는 짧은 정면 문(6번 + 윗머리 7번)으로 그림
 					if (wallBelow){
 						cellWall = piece(wallAbove ? 5 : 6, p.x, p.y);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(cellWall);
 					}
-					aboveWall = piece(wallAbove ? (wallBelow ? 4 : 3) : 2, p.x, p.y - 16);
+					aboveWall = piece(wallAbove ? (wallBelow ? 4 : 3) : (wallBelow ? 7 : 2), p.x, p.y - 16);
 					com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(aboveWall);
 					parts = new com.watabou.noosa.Image[]{body, cellWall, aboveWall};
 					shown.put(cell, parts);
