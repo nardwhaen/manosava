@@ -23,6 +23,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain; //[Manosaba]
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -88,7 +89,13 @@ public class NoaWitchForm extends Buff {
 			for (int y = py - r; y <= py + r; y++){
 				for (int x = px - r; x <= px + r; x++){
 					if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
-					Noa.wetCell(x + y*w, 20);
+					//[Manosaba] 마녀화로 새로 생긴 물은 검은 물 (마녀화가 끝나면 원래 바닥으로)
+					int cell = x + y*w;
+					int before = Dungeon.level.map[cell];
+					if (Noa.wetCell(cell, 20) && before != Terrain.WATER && before != Terrain.CHASM
+							&& Dungeon.level.map[cell] == Terrain.WATER){
+						NoaBlackWater.mark(cell, before);
+					}
 				}
 			}
 		}
@@ -128,6 +135,7 @@ public class NoaWitchForm extends Buff {
 	@Override
 	public void detach() {
 		super.detach();
+		NoaBlackWater.clearAll(); //[Manosaba] 마녀화가 끝나면 검은 물이 사라짐
 		if (target != null && target.buff(NoaWitchPower.class) != null){
 			target.buff(NoaWitchPower.class).refreshAction();
 		}

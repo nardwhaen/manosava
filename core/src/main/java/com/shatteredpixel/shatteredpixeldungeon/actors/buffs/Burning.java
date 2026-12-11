@@ -96,7 +96,8 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 	@Override
 	public boolean act() {
 
-		if (acted && Dungeon.level.water[target.pos] && !target.flying){
+		if (acted && Dungeon.level.water[target.pos] && !target.flying
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaBlackWater.keepsFire(target)){ //[Manosaba] 검은 물 위의 적은 불이 안 꺼짐
 			detach();
 		} else if (target.isAlive() && !target.isImmune(getClass())) {
 
@@ -176,7 +177,8 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 		left -= TICK;
 		
 		if (left <= 0 ||
-			(Dungeon.level.water[target.pos] && !target.flying)) {
+			(Dungeon.level.water[target.pos] && !target.flying
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.NoaBlackWater.keepsFire(target))) { //[Manosaba]
 			
 			detach();
 		}
