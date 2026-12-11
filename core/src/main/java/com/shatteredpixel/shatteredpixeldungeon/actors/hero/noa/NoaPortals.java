@@ -161,9 +161,13 @@ public class NoaPortals extends NoaMarkBlob {
 						if (ur + 1 < m.length && com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[ur])
 								&& com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(m[r]))
 							tile(list, true, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.stitchInternalWallTile(m[ur], m[ur + 1], m[r + 1], m[r], WALL, m[up]), ur);
-						com.watabou.noosa.Image door = piece(8, p.x, p.y);
+						//원래 정면 나무문처럼 위 칸 아래쪽에 문 윗머리(2번)까지 그려서 위가 잘려 보이지 않게
+						com.watabou.noosa.Image door = piece(0, p.x, p.y);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addTerrainVisual(door);
 						list.add(door);
+						com.watabou.noosa.Image doorTop = piece(2, p.x, p.y - 16);
+						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(doorTop);
+						list.add(doorTop);
 					} else {
 						//원래 게임 규칙: 위가 벽이면 문 칸은 돌바닥(116)이라 본체 없음, 위가 바닥이면 정면 나무문(112)
 						if (!wallAbove){
