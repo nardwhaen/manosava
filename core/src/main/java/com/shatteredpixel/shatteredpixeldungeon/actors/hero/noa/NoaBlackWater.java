@@ -93,7 +93,7 @@ public class NoaBlackWater extends NoaMarkBlob {
 		emitter.add( new Darkness() );
 	}
 
-	//물 위를 검게 덮는 반투명 덮개
+	//[Manosaba] 물 그림만 검게 칠하는 덮개 (타일 아래 층에 붙여서 물가 바닥은 안 칠해짐)
 	private class Darkness extends Group {
 		private final SparseArray<ColorBlock> blocks = new SparseArray<>();
 
@@ -115,12 +115,19 @@ public class NoaBlackWater extends NoaMarkBlob {
 					c = new ColorBlock(DungeonTilemap.SIZE, DungeonTilemap.SIZE, 0xFF0A0A10);
 					PointF p = DungeonTilemap.tileToWorld(cell);
 					c.x = p.x; c.y = p.y;
-					c.alpha(0.6f);
+					c.alpha(0.75f);
 					blocks.put(cell, c);
-					add(c);
+					com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWaterVisual(c);
 				}
 				c.visible = Dungeon.level.visited[cell] || Dungeon.level.heroFOV[cell];
 			}
+		}
+
+		@Override
+		public void destroy() {
+			for (int cell : blocks.keyArray()) blocks.get(cell).killAndErase();
+			blocks.clear();
+			super.destroy();
 		}
 	}
 

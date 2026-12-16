@@ -192,6 +192,14 @@ public class NoaPortals extends NoaMarkBlob {
 						com.watabou.noosa.Image doorTop = piece(2, p.x, p.y - 16);
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(doorTop);
 						list.add(doorTop);
+						//[Manosaba] 문 너머(벽 속)는 안 보이는 곳이라 일반 문처럼 문 윗부분에 그림자: 위에서 아래로 옅어지는 검은 띠
+						for (int y = -4; y <= 4; y++){
+							float a = 0.9f - (y + 4) * 0.1f;
+							com.watabou.noosa.ColorBlock sh = new com.watabou.noosa.ColorBlock(12, 1, 0xFF000000);
+							sh.x = p.x + 2; sh.y = p.y + y; sh.alpha(a);
+							com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.addWallVisual(sh);
+							list.add(sh);
+						}
 					} else {
 						//원래 게임 규칙: 위가 벽이면 문 칸은 돌바닥(116)이라 본체 없음, 위가 바닥이면 정면 나무문(112)
 						if (!wallAbove){

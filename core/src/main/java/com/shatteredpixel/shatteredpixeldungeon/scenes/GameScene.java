@@ -186,6 +186,7 @@ public class GameScene extends PixelScene {
 	private Group customTiles;
 	private Group levelVisuals;
 	private Group customTerrain;
+	private Group waterTint; //[Manosaba] 물 그림 바로 위·타일 아래 (검은 물 색칠용)
 	private Group levelWallVisuals;
 	private Group customWalls;
 	private Group ripples;
@@ -276,6 +277,10 @@ public class GameScene extends PixelScene {
 
 		ripples = new Group();
 		terrain.add( ripples );
+
+		//[Manosaba] 물 색만 바꾸는 덮개는 타일보다 아래에 그려서 물가 바닥 타일은 그대로 보이게
+		waterTint = new Group();
+		terrain.add( waterTint );
 
 		DungeonTileSheet.setupVariance(Dungeon.level.map.length, Dungeon.seedCurDepth());
 		
@@ -1220,6 +1225,11 @@ public class GameScene extends PixelScene {
 	}
 	
 	//[Manosaba] 노아 포탈 그림을 원래 문과 같은 층(지형층 / 벽층)에 붙임 → 벽·벽 윗부분이 그림을 자연스럽게 가림
+	public static void addWaterVisual( Gizmo g ){
+		if (scene == null) return;
+		scene.waterTint.add( g );
+	}
+
 	public static void addTerrainVisual( Gizmo g ){
 		if (scene == null) return;
 		scene.customTerrain.add( g );
