@@ -85,6 +85,7 @@ public class HeroSelectScene extends PixelScene {
 	//fading UI elements
 	private RenderedTextBlock title;
 	private ArrayList<StyledButton> heroBtns = new ArrayList<>();
+	private float honeyTop; //[Manosaba] 세로 화면 벌집 맨 윗줄의 y
 	private RenderedTextBlock heroName; //only on landscape
 	private RenderedTextBlock heroDesc; //only on landscape
 	private StyledButton startBtn;
@@ -194,9 +195,16 @@ public class HeroSelectScene extends PixelScene {
 		infoButton.setSize(20, 21);
 		add(infoButton);
 
-		for (HeroClass cl : HeroClass.values()){
-			if (!cl.isSelectable()) continue; //[Manosaba] 원본 직업은 선택 화면에서 뺌
-			HeroBtn button = new HeroBtn(cl);
+		//[Manosaba] 캐릭터 목록(ManosabaRoster) 순서대로 버튼을 만듦. 아직 안 만든 캐릭터는 회색 물음표 칸
+		// (원본 직업은 목록에 없으므로 선택 화면에 나오지 않음)
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.ManosabaRoster.Entry e
+				: com.shatteredpixel.shatteredpixeldungeon.actors.hero.ManosabaRoster.ENTRIES){
+			StyledButton button;
+			if (e.cls != null && e.cls.isSelectable()){
+				button = new HeroBtn(e.cls);
+			} else {
+				button = new PlaceholderBtn(e.key);
+			}
 			add(button);
 			heroBtns.add(button);
 		}
@@ -264,25 +272,9 @@ public class HeroSelectScene extends PixelScene {
 				btnHeight += 6;
 			}
 
-			int cols = (int)Math.ceil(heroBtns.size()/2f);
-			float curX = insets.left + (leftArea - btnWidth * cols + (cols-1))/2f;
-			float curY = title.bottom() + uiSpacing;
-
-			int count = 0;
-			for (StyledButton button : heroBtns){
-				button.setRect(curX, curY, btnWidth, btnHeight);
-				align(button);
-				curX += btnWidth+1;
-				count++;
-				if (count >= (1+heroBtns.size())/2){
-					curX -= btnWidth*count + count;
-					curY += btnHeight+1;
-					if (heroBtns.size()%2 != 0){
-						curX += btnWidth/2f;
-					}
-					count = 0;
-				}
-			}
+			//[Manosaba] 벌집 모양 배치 (인원수에 맞춰 자동)
+			int[] rows = honeycombRows(heroBtns.size(), leftArea, 22);
+			layoutHoneycomb(rows, insets.left, leftArea, title.bottom() + uiSpacing, btnHeight, 35, 0);
 
 			heroName = renderTextBlock(9);
 			heroName.setPos(insets.left, heroBtns.get(heroBtns.size()-1).bottom()+5);
@@ -328,19 +320,10 @@ public class HeroSelectScene extends PixelScene {
 		} else {
 			background.visible = false;
 
-			int btnWidth = HeroBtn.MIN_WIDTH;
-
-			float curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
-			if (curX > 0) {
-				btnWidth += Math.min(curX / (heroBtns.size() / 2f), 15);
-				curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
-			}
-			float curY = insets.top + h - HeroBtn.HEIGHT + 3;
-
-			for (StyledButton button : heroBtns) {
-				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + insets.bottom);
-				curX += btnWidth;
-			}
+			//[Manosaba] 화면 아래쪽에 벌집 모양으로 엇갈려 쌓음 (인원수에 맞춰 줄 수·칸 크기 자동)
+			int[] rows = honeycombRows(heroBtns.size(), w, HeroBtn.MIN_WIDTH);
+			honeyTop = insets.top + h + 3 - rows.length * HeroBtn.HEIGHT;
+			layoutHoneycomb(rows, insets.left, w, honeyTop, HeroBtn.HEIGHT, 40, insets.bottom);
 
 			//add a darkening bar along bottom
 			if (insets.bottom > 0){
@@ -352,9 +335,9 @@ public class HeroSelectScene extends PixelScene {
 				add(blocker);
 			}
 
-			title.setPos(insets.left + (w - title.width()) / 2f, insets.top + (h - HeroBtn.HEIGHT - title.height() - 4));
+			title.setPos(insets.left + (w - title.width()) / 2f, honeyTop - 3 - title.height() - 4); //[Manosaba] 벌집 위로
 
-			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-HeroBtn.HEIGHT-16, 20, 21);
+			btnOptions.setRect(heroBtns.get(0).left() + 16, honeyTop - 19, 20, 21); //[Manosaba]
 			optionsPane.setPos(heroBtns.get(0).left(), 0);
 		}
 
@@ -470,7 +453,7 @@ public class HeroSelectScene extends PixelScene {
 			startBtn.text(Messages.titleCase(cl.title()));
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
-			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - HeroBtn.HEIGHT + 2 - startBtn.height()));
+			startBtn.setPos((Camera.main.width - startBtn.width())/2f, honeyTop - 1 - startBtn.height()); //[Manosaba] 벌집 위로
 			PixelScene.align(startBtn);
 
 			infoButton.visible = infoButton.active = true;
@@ -566,6 +549,77 @@ public class HeroSelectScene extends PixelScene {
 			ShatteredPixelDungeon.switchScene(TitleScene.class);
 		} else {
 			super.onBackPressed();
+		}
+	}
+
+	//[Manosaba] 벌집 줄 나누기: 넓은 줄(k칸)과 좁은 줄(k-1칸)을 번갈아. 3줄 안에 다 들어가는 가장 작은 k,
+	// 단 한 칸 폭이 minW보다 좁아지면 줄을 늘림
+	private static int[] honeycombRows(int n, float areaW, int minW){
+		if (n <= 0) return new int[0];
+		int k = 2;
+		while (3*k - 1 < n) k++;
+		int maxK = Math.max(2, (int)(areaW / minW));
+		if (k > maxK) k = maxK;
+		ArrayList<Integer> rows = new ArrayList<>();
+		int left = n;
+		boolean wide = true;
+		while (left > 0){
+			int c = Math.min(left, wide ? k : k - 1);
+			rows.add(c);
+			left -= c;
+			wide = !wide;
+		}
+		int[] out = new int[rows.size()];
+		for (int i = 0; i < out.length; i++) out[i] = rows.get(i);
+		return out;
+	}
+
+	//줄마다 가운데 정렬 → 좁은 줄은 반 칸씩 들어가서 벌집처럼 엇갈림. 맨 아랫줄은 extraBottom만큼 아래로 늘림
+	private void layoutHoneycomb(int[] rows, float left, float areaW, float top, int btnH, int maxW, float extraBottom){
+		int widest = 0;
+		for (int c : rows) widest = Math.max(widest, c);
+		float btnW = Math.min(maxW, (float)Math.floor(areaW / Math.max(1, widest)));
+		int idx = 0;
+		float y = top;
+		for (int r = 0; r < rows.length; r++){
+			float x = left + (areaW - rows[r] * btnW) / 2f;
+			boolean last = r == rows.length - 1;
+			for (int j = 0; j < rows[r]; j++){
+				StyledButton b = heroBtns.get(idx++);
+				b.setRect(x + j * btnW, y, btnW, btnH + (last ? extraBottom : 0));
+				align(b);
+			}
+			y += btnH;
+		}
+	}
+
+	//[Manosaba] 아직 안 만든 캐릭터 칸: 회색 칸에 물음표, 누르면 '준비 중' 안내
+	private class PlaceholderBtn extends StyledButton {
+
+		private final String key;
+
+		PlaceholderBtn( String key ){
+			super(Chrome.Type.GREY_BUTTON_TR, "?");
+			this.key = key;
+			textColor(0x888888);
+		}
+
+		@Override
+		protected void onClick() {
+			super.onClick();
+			ShatteredPixelDungeon.scene().addToFront(new WndMessage(
+					Messages.get(HeroSelectScene.class, "roster_" + key) + "\n\n"
+					+ Messages.get(HeroSelectScene.class, "roster_wip")));
+		}
+
+		@Override
+		protected void layout() {
+			super.layout();
+			//세로 화면 맨 아랫줄처럼 칸이 길어져도 물음표는 원래 칸 높이 가운데에
+			if (height > 30 && text != null) {
+				text.setPos(x + (width - text.width()) / 2f, y + (HeroBtn.HEIGHT - text.height()) / 2f);
+				align(text);
+			}
 		}
 	}
 
@@ -831,7 +885,7 @@ public class HeroSelectScene extends PixelScene {
 
 			int unlockedCount = 0;
 			for (HeroClass cls : HeroClass.values()){
-				if (cls.isUnlocked()) unlockedCount++;
+				if (cls.isUnlocked() && cls.isSelectable()) unlockedCount++; //[Manosaba]
 			}
 
 			if (unlockedCount >= 2) {
@@ -846,7 +900,7 @@ public class HeroSelectScene extends PixelScene {
 							HeroClass randomCls;
 							do {
 								randomCls = Random.oneOf(HeroClass.values());
-							} while (!randomCls.isUnlocked());
+							} while (!randomCls.isUnlocked() || !randomCls.isSelectable()); //[Manosaba] 숨긴 원본 직업은 무작위에서 제외
 							setSelectedHero(randomCls);
 							GamesInProgress.randomizedClass = true;
 						}
@@ -946,7 +1000,7 @@ public class HeroSelectScene extends PixelScene {
 							HeroClass randomCls;
 							do {
 								randomCls = Random.oneOf(HeroClass.values());
-							} while (!randomCls.isUnlocked());
+							} while (!randomCls.isUnlocked() || !randomCls.isSelectable()); //[Manosaba] 숨긴 원본 직업은 무작위에서 제외
 							setSelectedHero(randomCls);
 							GamesInProgress.randomizedClass = true;
 						} else {
