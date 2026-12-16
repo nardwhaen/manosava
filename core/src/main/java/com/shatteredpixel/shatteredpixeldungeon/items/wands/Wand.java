@@ -686,6 +686,12 @@ public abstract class Wand extends Item {
 				int cell = shot.collisionPos;
 				
 				if (target == curUser.pos || cell == curUser.pos) {
+					//[Manosaba] 아리사 불타는 죄 특성: 지포 라이터를 자기 자리에 쓰면 주위에 불타는 지대
+					if (target == curUser.pos && curWand instanceof ZippoLighter
+							&& ((ZippoLighter) curWand).canSelfZone(curUser)){
+						((ZippoLighter) curWand).selfZone(curUser);
+						return;
+					}
 					if (target == curUser.pos && curUser.hasTalent(Talent.SHIELD_BATTERY)){
 
 						if (curUser.buff(MagicImmune.class) != null){

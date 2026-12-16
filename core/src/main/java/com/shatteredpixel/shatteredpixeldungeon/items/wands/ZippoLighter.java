@@ -11,7 +11,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaFire;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaSinZone;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -40,6 +42,17 @@ public class ZippoLighter extends WandOfFireblast {
 	public static final int MAX_LEVEL = 10;
 	//이만큼 쓸 때마다 +1
 	public static final int USES_PER_LEVEL = 5;
+
+	//라이터 기름 보충 특성: 4/3번
+	public static int usesPerLevel(){
+		if (Dungeon.hero == null) return USES_PER_LEVEL;
+		return USES_PER_LEVEL - Dungeon.hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARISA_LIGHTER_FLUID);
+	}
+
+	//식사·기름 냄새 특성 등으로 충전
+	public void gainCharge( float amount ){
+		if (charger != null) charger.gainCharge(amount);
+	}
 	//충전 속도 (보통 지팡이 0.875, 작을수록 빠름)
 	private static final float CHARGE_FACTOR = 0.6f;
 
@@ -68,7 +81,7 @@ public class ZippoLighter extends WandOfFireblast {
 		super.wandUsed();
 		if (level() >= MAX_LEVEL) return;
 		uses++;
-		if (uses >= USES_PER_LEVEL){
+		if (uses >= usesPerLevel()){
 			uses = 0;
 			upgrade();
 			if (curUser != null && curUser.sprite != null){
@@ -101,6 +114,11 @@ public class ZippoLighter extends WandOfFireblast {
 				adjacentCells.add(cell);
 			} else {
 				ArisaFire.seed( cell, amount );
+			}
+
+			//[Manosaba] 불타는 죄: 쏜 자리에 꺼지지 않는 불타는 지대
+			if (curUser != null && ArisaSinZone.active(curUser)){
+				ArisaSinZone.place(cell, curUser);
 			}
 
 			Char ch = Actor.findChar( cell );
@@ -141,11 +159,44 @@ public class ZippoLighter extends WandOfFireblast {
 		}
 	}
 
+	//[Manosaba] 불타는 죄 특성: 자기 자리에 쓰면 주위 5x5/7x7/9x9에 불타는 지대 (충전 1칸)
+	public boolean canSelfZone( Hero hero ){
+		return ArisaSinZone.active(hero) && hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARISA_SELF_ZONE);
+	}
+
+	public void selfZone( Hero hero ){
+		if (curCharges <= 0){
+			GLog.w( Messages.get(Wand.class, "fizzles") );
+			return;
+		}
+		int r = 1 + hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARISA_SELF_ZONE);
+		int w = Dungeon.level.width();
+		int px = hero.pos % w, py = hero.pos / w;
+		for (int y = py - r; y <= py + r; y++){
+			for (int x = px - r; x <= px + r; x++){
+				if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
+				ArisaSinZone.place(x + y*w, hero);
+			}
+		}
+		hero.sprite.operate(hero.pos);
+		hero.sprite.emitter().burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle.FACTORY, 12);
+		com.watabou.noosa.audio.Sample.INSTANCE.play(com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.BURNING);
+		curCharges--;
+		uses++;
+		if (level() < MAX_LEVEL && uses >= usesPerLevel()){
+			uses = 0;
+			upgrade();
+			GLog.p(Messages.get(this, "upgraded", level()));
+		}
+		updateQuickslot();
+		hero.spendAndNext(1f);
+	}
+
 	@Override
 	public String desc() {
 		String d = Messages.get(this, "desc");
 		if (level() < MAX_LEVEL){
-			d += "\n\n" + Messages.get(this, "growth", USES_PER_LEVEL - uses, MAX_LEVEL);
+			d += "\n\n" + Messages.get(this, "growth", Math.max(1, usesPerLevel() - uses), MAX_LEVEL);
 		} else {
 			d += "\n\n" + Messages.get(this, "growth_max", MAX_LEVEL);
 		}

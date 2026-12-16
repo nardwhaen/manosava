@@ -80,6 +80,7 @@ public class HeroIcon extends Image {
 	public static final int NOA_ATELIER     = 37; //[Manosaba] 노아의 아틀리에 (무지개 물감이 흐르는 아치형 문)
 	public static final int ARISA_WITCH     = 38; //[Manosaba] 아리사 마녀화: 발화 마법 (붉은 바탕의 불꽃)
 	public static final int ARISA_FIREBALL  = 39; //[Manosaba] 아리사 화염구 버튼
+	public static final int ARISA_SIN       = 67; //[Manosaba] 아리사 불타는 죄 (불타는 지대)
 
 	//cleric spells
 	public static final int GUIDING_LIGHT   = 40;

@@ -213,6 +213,11 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 				}
 			}
 		}
+		//[Manosaba] 아리사 '꺼지지 않는 불': 적에게 붙는 화상 +2/4턴
+		if (ch.alignment == Char.Alignment.ENEMY && Dungeon.hero != null
+				&& Dungeon.hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARISA_LASTING_FIRE)){
+			duration += 2 * Dungeon.hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARISA_LASTING_FIRE);
+		}
 		if (left < duration) {
 			left = duration;
 			ch.needsIncomingDOTUpdate = true;

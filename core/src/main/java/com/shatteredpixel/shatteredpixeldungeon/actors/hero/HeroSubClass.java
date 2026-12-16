@@ -59,7 +59,8 @@ public enum HeroSubClass {
 	NOA_WITCH(HeroIcon.NOA_WITCH),          //마녀화: 액체 조종 마법
 
 	//[Manosaba] 시토 아리사 서브클래스 (보조 직업 2는 미정)
-	ARISA_WITCH(HeroIcon.ARISA_WITCH);      //마녀화: 발화 마법
+	ARISA_WITCH(HeroIcon.ARISA_WITCH),      //마녀화: 발화 마법
+	ARISA_SIN(HeroIcon.ARISA_SIN);          //불타는 죄
 
 	int icon;
 

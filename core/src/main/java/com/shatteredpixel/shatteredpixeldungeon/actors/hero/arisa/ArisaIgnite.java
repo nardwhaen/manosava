@@ -48,6 +48,12 @@ public class ArisaIgnite extends Buff implements ActionIndicator.Action {
 		return left;
 	}
 
+	//야식 특성 등: 남은 턴 늘리기 (최대치보다 길어질 수 있음)
+	public void extend( float turns ){
+		left += turns;
+		BuffIndicator.refreshHero();
+	}
+
 	public boolean enhanced(){
 		return target instanceof Hero && ((Hero) target).subClass == HeroSubClass.ARISA_WITCH;
 	}
@@ -96,6 +102,19 @@ public class ArisaIgnite extends Buff implements ActionIndicator.Action {
 				}
 			}
 			refreshAction();
+		}
+
+		//불길 속의 아리사: 불(또는 불타는 지대) 위에 있으면 매 턴 체력 1/2 회복
+		if (target instanceof Hero && ((Hero) target).hasTalent(Talent.ARISA_FIRE_BODY) && target.HP < target.HT){
+			int pos = target.pos;
+			boolean onFire = Fire.volumeAt(pos, Fire.class) > 0 || Fire.volumeAt(pos, ArisaFire.class) > 0
+					|| ArisaSinZone.onZone(pos);
+			if (onFire){
+				int heal = Math.min(((Hero) target).pointsInTalent(Talent.ARISA_FIRE_BODY), target.HT - target.HP);
+				target.HP += heal;
+				target.sprite.showStatusWithIcon(com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.POSITIVE,
+						Integer.toString(heal), com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.HEALING);
+			}
 		}
 
 		left -= TICK;

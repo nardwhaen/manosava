@@ -47,12 +47,24 @@ public class PotionOfLiquidFlame extends Potion {
 			Sample.INSTANCE.play( Assets.Sounds.BURNING );
 		}
 
+		//[Manosaba] 아리사 '기름 냄새': 아리사의 불(아이템 안 탐)로 바뀌고 지포 라이터 1/2칸 충전
+		boolean arisaOil = Dungeon.hero != null
+				&& Dungeon.hero.hasTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARISA_OIL);
 		for (int offset : PathFinder.NEIGHBOURS9){
 			if (!Dungeon.level.solid[cell+offset]) {
 
-				GameScene.add(Blob.seed(cell + offset, 2, Fire.class));
+				if (arisaOil){
+					GameScene.add(Blob.seed(cell + offset, 2, com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaFire.class));
+				} else {
+					GameScene.add(Blob.seed(cell + offset, 2, Fire.class));
+				}
 
 			}
+		}
+		if (arisaOil){
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.ZippoLighter z =
+					Dungeon.hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.wands.ZippoLighter.class);
+			if (z != null) z.gainCharge(Dungeon.hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARISA_OIL));
 		}
 	}
 	

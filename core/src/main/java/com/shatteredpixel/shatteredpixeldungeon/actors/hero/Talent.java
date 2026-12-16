@@ -153,6 +153,12 @@ public enum Talent {
 	//[Manosaba] 시토 아리사 (1~3단계 직업 특성은 아직 없어서 셰리 특성이 임시로 나옴)
 	//마녀화: 발화 마법 T3: 화염구 튕기는 횟수 3/4/5, 화염구 남은 턴 소모 4/3/2, 마녀화 중 적이 받는 화염 피해 +50/100/200%
 	ARISA_FIREBALL_BOUNCE(221, 3), ARISA_FIREBALL_COST(222, 3), ARISA_FIRE_AMP(223, 3),
+	//아리사 T1 (이름은 임시): 편의점 도시락(식사), 불량배의 감, 불씨, 뜨거운 주먹
+	ARISA_MEAL(224), ARISA_CURSE_SENSE(225), ARISA_EMBER(226), ARISA_HOT_FIST(227),
+	//아리사 T2 (이름은 임시): 야식(식사), 라이터 기름 보충, 꺼지지 않는 불, 불길 속의 아리사, 기름 냄새
+	ARISA_SNACK(228), ARISA_LIGHTER_FLUID(229), ARISA_LASTING_FIRE(230), ARISA_FIRE_BODY(231), ARISA_OIL(232),
+	//불타는 죄 T3: 제자리 불타는 지대 5x5/7x7/9x9, 지대 위 신속·아드레날린·회복, 지대 지속 8/12/15턴
+	ARISA_SELF_ZONE(233, 3), ARISA_ZONE_BUFF(234, 3), ARISA_ZONE_TIME(235, 3),
 
 	//Mage T1
 	EMPOWERING_MEAL(32), SCHOLARS_INTUITION(33), LINGERING_MAGIC(34), BACKUP_BARRIER(35),
@@ -648,6 +654,24 @@ public enum Talent {
 			//[Manosaba] 감옥 식사: 다음 2/3번의 물리 공격 피해 +2
 			Buff.affect( hero, PhysicalEmpower.class).set(2, 1 + hero.pointsInTalent(PRISON_MEAL));
 		}
+		if (hero.hasTalent(ARISA_MEAL)){
+			//[Manosaba] 아리사 편의점 도시락: 지포 라이터 0.5/1칸 충전
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.ZippoLighter z =
+					hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.wands.ZippoLighter.class);
+			if (z != null) z.gainCharge(0.5f * hero.pointsInTalent(ARISA_MEAL));
+		}
+		if (hero.hasTalent(ARISA_SNACK)){
+			//[Manosaba] 아리사 야식: 마녀 수치 +15/25, 발화 마법 중이면 남은 턴 +3/5
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaIgnite form =
+					hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaIgnite.class);
+			if (form != null){
+				form.extend(1 + 2*hero.pointsInTalent(ARISA_SNACK));
+			} else {
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaPower p =
+						hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaPower.class);
+				if (p != null) p.gain(5 + 10*hero.pointsInTalent(ARISA_SNACK));
+			}
+		}
 		if (hero.hasTalent(NOA_MEAL)){
 			//[Manosaba] 노아 감옥 식사: 페인트 통 0.5/1칸 충전
 			com.shatteredpixel.shatteredpixeldungeon.items.artifacts.PaintCan can =
@@ -943,12 +967,37 @@ public enum Talent {
 	}
 
 	public static void onItemCollected( Hero hero, Item item ){
+		//[Manosaba] 아리사 불량배의 감: 1 = 무기·방어구, 2 = 모든 장비(반지·유물·마법 막대 포함) 저주 여부를 주울 때 바로 앎
+		if (hero.hasTalent(ARISA_CURSE_SENSE)){
+			boolean wepArmor = item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon
+					|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
+			boolean anyGear = item instanceof com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem
+					|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
+			if (wepArmor || (hero.pointsInTalent(ARISA_CURSE_SENSE) >= 2 && anyGear)){
+				item.cursedKnown = true;
+			}
+		}
 		if (hero.pointsInTalent(THIEFS_INTUITION) == 2){
 			if (item instanceof Ring) ((Ring) item).setKnown();
 		}
 	}
 
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
+
+		//[Manosaba] 아리사 근접 특성 (투척 무기 제외)
+		if (!(hero.belongings.attackingWeapon() instanceof MissileWeapon) && enemy.alignment == Char.Alignment.ENEMY){
+			//불씨: 불타는 적에게 추가 피해 1~2 / 2~4
+			if (hero.hasTalent(ARISA_EMBER) && enemy.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning.class) != null){
+				int p = hero.pointsInTalent(ARISA_EMBER);
+				dmg += Random.IntRange(p, 2*p);
+			}
+			//뜨거운 주먹: 20/35% 확률로 불 붙이기
+			if (hero.hasTalent(ARISA_HOT_FIST)
+					&& Random.Float() < (hero.pointsInTalent(ARISA_HOT_FIST) == 1 ? 0.20f : 0.35f)
+					&& com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.ArisaFire.canBurn(enemy)){
+				Buff.affect(enemy, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning.class).reignite(enemy);
+			}
+		}
 
 		if (hero.hasTalent(Talent.PROVOKED_ANGER)
 			&& hero.buff(ProvokedAngerTracker.class) != null){
@@ -1065,6 +1114,9 @@ public enum Talent {
 			case MAGE: //[Manosaba] 죠가사키 노아
 				Collections.addAll(tierTalents, NOA_MEAL, THIEFS_INTUITION, STICKY_PAINT, SCATTERED_PAINT);
 				break;
+			case ARISA: //[Manosaba] 시토 아리사
+				Collections.addAll(tierTalents, ARISA_MEAL, ARISA_CURSE_SENSE, ARISA_EMBER, ARISA_HOT_FIST);
+				break;
 			case ROGUE:
 				Collections.addAll(tierTalents, CACHED_RATIONS, THIEFS_INTUITION, SUCKER_PUNCH, PROTECTIVE_SHADOWS);
 				break;
@@ -1093,6 +1145,9 @@ public enum Talent {
 				break;
 			case MAGE: //[Manosaba] 죠가사키 노아
 				Collections.addAll(tierTalents, MYSTICAL_MEAL, OVERPAINT, AS_IMAGINED, BUTTERFLIES, COPY_DRAWING);
+				break;
+			case ARISA: //[Manosaba] 시토 아리사
+				Collections.addAll(tierTalents, ARISA_SNACK, ARISA_LIGHTER_FLUID, ARISA_LASTING_FIRE, ARISA_FIRE_BODY, ARISA_OIL);
 				break;
 			case ROGUE:
 				Collections.addAll(tierTalents, MYSTICAL_MEAL, INSCRIBED_STEALTH, WIDE_SEARCH, SILENT_STEPS, ROGUES_FORESIGHT);
@@ -1183,6 +1238,9 @@ public enum Talent {
 				break;
 			case ARISA_WITCH: //[Manosaba]
 				Collections.addAll(tierTalents, ARISA_FIREBALL_BOUNCE, ARISA_FIREBALL_COST, ARISA_FIRE_AMP);
+				break;
+			case ARISA_SIN: //[Manosaba] 불타는 죄
+				Collections.addAll(tierTalents, ARISA_SELF_ZONE, ARISA_ZONE_BUFF, ARISA_ZONE_TIME);
 				break;
 			case BATTLEMAGE:
 				Collections.addAll(tierTalents, EMPOWERED_STRIKE, MYSTICAL_CHARGE, EXCESS_CHARGE);

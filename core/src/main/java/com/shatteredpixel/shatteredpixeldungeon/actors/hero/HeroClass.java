@@ -101,7 +101,7 @@ public enum HeroClass {
 	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
 	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
 	//[Manosaba] 시토 아리사 (새 영웅 자리). 보조 직업 2는 아직 미정이라 1개만
-	ARISA( HeroSubClass.ARISA_WITCH );
+	ARISA( HeroSubClass.ARISA_WITCH, HeroSubClass.ARISA_SIN );
 
 	private HeroSubClass[] subClasses;
 
