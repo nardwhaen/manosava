@@ -155,7 +155,7 @@ public enum Talent {
 	ARISA_FIREBALL_BOUNCE(221, 3), ARISA_FIREBALL_COST(222, 3), ARISA_FIRE_AMP(223, 3),
 	//아리사 T1 (이름은 임시): 편의점 도시락(식사), 불량배의 감, 불씨, 뜨거운 주먹
 	ARISA_MEAL(224), ARISA_CURSE_SENSE(225), ARISA_EMBER(226), ARISA_HOT_FIST(227),
-	//아리사 T2 (이름은 임시): 야식(식사), 라이터 기름 보충, 꺼지지 않는 불, 불길 속의 아리사, 기름 냄새
+	//아리사 T2 (이름은 임시): 감옥 식사(식사), 라이터 기름 보충, 꺼지지 않는 불, 불길 속의 아리사, 기름 냄새
 	ARISA_SNACK(228), ARISA_LIGHTER_FLUID(229), ARISA_LASTING_FIRE(230), ARISA_FIRE_BODY(231), ARISA_OIL(232),
 	//불타는 죄 T3: 제자리 불타는 지대 5x5/7x7/9x9, 지대 위 신속·아드레날린·회복, 지대 지속 8/12/15턴
 	ARISA_SELF_ZONE(233, 3), ARISA_ZONE_BUFF(234, 3), ARISA_ZONE_TIME(235, 3),

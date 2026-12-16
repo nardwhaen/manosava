@@ -91,15 +91,13 @@ public class ArisaSinZone extends Blob {
 				b.incShield(gain);
 				hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(gain), FloatingText.SHIELDING);
 			}
-			//특성: 신속, 아드레날린(지대를 떠나도 1/2/3턴 유지), 체력 +1
+			//[Manosaba] 불 속의 질주: 1포인트 신속, 2포인트 +아드레날린, 3포인트 +매 턴 체력 1 회복
 			int p = hero.pointsInTalent(Talent.ARISA_ZONE_BUFF);
-			if (p > 0){
-				Buff.prolong(hero, Haste.class, p);
-				Buff.prolong(hero, Adrenaline.class, p);
-				if (hero.HP < hero.HT){
-					hero.HP += 1;
-					hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, "1", FloatingText.HEALING);
-				}
+			if (p >= 1) Buff.prolong(hero, Haste.class, 1f);
+			if (p >= 2) Buff.prolong(hero, Adrenaline.class, 1f);
+			if (p >= 3 && hero.HP < hero.HT){
+				hero.HP += 1;
+				hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, "1", FloatingText.HEALING);
 			}
 		} else if (ArisaFire.canBurn(ch)){
 			ch.damage(Random.NormalIntRange(1, 3 + (hero != null ? hero.lvl / 4 : 0)), this);
