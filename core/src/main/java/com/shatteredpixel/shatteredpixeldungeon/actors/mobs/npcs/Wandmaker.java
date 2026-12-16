@@ -157,7 +157,7 @@ public class Wandmaker extends NPC {
 			String msg1 = "";
 			String msg2 = "";
 			switch(Dungeon.hero.heroClass){
-				case WARRIOR:
+				case WARRIOR: case ARISA: //[Manosaba] 아리사는 임시로 전사 대사
 					msg1 += Messages.get(this, "intro_warrior");
 					break;
 				case ROGUE:

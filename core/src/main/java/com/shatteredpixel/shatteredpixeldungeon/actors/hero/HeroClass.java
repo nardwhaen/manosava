@@ -99,7 +99,9 @@ public enum HeroClass {
 	ROGUE( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER ),
 	HUNTRESS( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
 	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
-	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN );
+	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
+	//[Manosaba] 시토 아리사 (새 영웅 자리). 보조 직업 2는 아직 미정이라 1개만
+	ARISA( HeroSubClass.ARISA_WITCH );
 
 	private HeroSubClass[] subClasses;
 
@@ -150,6 +152,10 @@ public enum HeroClass {
 			case CLERIC:
 				initCleric( hero );
 				break;
+
+			case ARISA:
+				initArisa( hero );
+				break;
 		}
 
 		//[Manosaba] 테스트용 시드: 30레벨로 시작 (레벨업할 때처럼 정확성·회피도 올리고 체력은 가득)
@@ -182,6 +188,8 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_DUELIST;
 			case CLERIC:
 				return Badges.Badge.MASTERY_CLERIC;
+			case ARISA:
+				return Badges.Badge.MASTERY_WARRIOR; //[Manosaba] 임시
 		}
 		return null;
 	}
@@ -247,6 +255,22 @@ public enum HeroClass {
 			giveSherryTestItems();
 			can.maxOut();
 		}
+	}
+
+	//[Manosaba] 시토 아리사 시작 장비: 장갑(주먹), 지포 라이터
+	private static void initArisa( Hero hero ) {
+		(hero.belongings.weapon = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Gloves()).identify();
+
+		com.shatteredpixel.shatteredpixeldungeon.items.wands.ZippoLighter zippo =
+				new com.shatteredpixel.shatteredpixeldungeon.items.wands.ZippoLighter();
+		zippo.identify().collect();
+
+		Dungeon.quickslot.setSlot(0, zippo);
+
+		new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame().identify();
+		new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging().identify();
+
+		if (isSherryTestSeed()) giveSherryTestItems();
 	}
 
 	private static void initRogue( Hero hero ) {
@@ -365,6 +389,8 @@ public enum HeroClass {
 				return Assets.Sprites.DUELIST;
 			case CLERIC:
 				return Assets.Sprites.CLERIC;
+			case ARISA:
+				return Assets.Sprites.ARISA; //[Manosaba] 아리사 (지금은 틀만 있는 임시 그림)
 		}
 	}
 
@@ -382,12 +408,14 @@ public enum HeroClass {
 				return Assets.Splashes.DUELIST;
 			case CLERIC:
 				return Assets.Splashes.CLERIC;
+			case ARISA:
+				return Assets.Splashes.ARISA; //[Manosaba] 임시 배경
 		}
 	}
 	
 	//[Manosaba] 영웅 선택 화면에 나오는 직업. 원본 직업은 코드만 남기고 선택 화면에서 뺌
 	public boolean isSelectable(){
-		return this == WARRIOR || this == MAGE; //[Manosaba] 셰리, 노아
+		return this == WARRIOR || this == MAGE || this == ARISA; //[Manosaba] 셰리, 노아, 아리사
 	}
 
 	public boolean isUnlocked(){

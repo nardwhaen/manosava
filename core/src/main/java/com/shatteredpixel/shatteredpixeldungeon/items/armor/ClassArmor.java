@@ -118,6 +118,9 @@ abstract public class ClassArmor extends Armor {
 			case CLERIC:
 				classArmor = new ClericArmor();
 				break;
+			default: //[Manosaba] 새 영웅(아리사 등)은 셰리 갑옷 모양을 임시로 씀 (능력은 직업별)
+				classArmor = new WarriorArmor();
+				break;
 		}
 		
 		classArmor.level(armor.trueLevel());

@@ -150,6 +150,10 @@ public enum Talent {
 	//드리핑 T4: 비가 그치지 않아, 비로 차오르는 물감, 차가운 비
 	ENDLESS_RAIN(211, 4), RAIN_PAINT(212, 4), COLD_RAIN(213, 4), //[Manosaba] 드리핑 특성 전용 아이콘
 
+	//[Manosaba] 시토 아리사 (1~3단계 직업 특성은 아직 없어서 셰리 특성이 임시로 나옴)
+	//마녀화: 발화 마법 T3: 화염구 튕기는 횟수 3/4/5, 화염구 남은 턴 소모 4/3/2, 마녀화 중 적이 받는 화염 피해 +50/100/200%
+	ARISA_FIREBALL_BOUNCE(221, 3), ARISA_FIREBALL_COST(222, 3), ARISA_FIRE_AMP(223, 3),
+
 	//Mage T1
 	EMPOWERING_MEAL(32), SCHOLARS_INTUITION(33), LINGERING_MAGIC(34), BACKUP_BARRIER(35),
 	//Mage T2
@@ -1176,6 +1180,9 @@ public enum Talent {
 				break;
 			case NOA_WITCH:
 				Collections.addAll(tierTalents, BLACK_TEARS, OVERFLOWING_PAINT, HIDDEN_SIN);
+				break;
+			case ARISA_WITCH: //[Manosaba]
+				Collections.addAll(tierTalents, ARISA_FIREBALL_BOUNCE, ARISA_FIREBALL_COST, ARISA_FIRE_AMP);
 				break;
 			case BATTLEMAGE:
 				Collections.addAll(tierTalents, EMPOWERED_STRIKE, MYSTICAL_CHARGE, EXCESS_CHARGE);

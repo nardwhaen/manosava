@@ -95,6 +95,10 @@ public class VaultMirror extends NPC {
 					reward = new HolyTome().upgrade(8).identify(false);
 					((HolyTome) reward).directCharge(8);
 					break;
+				case ARISA:
+					//[Manosaba] 아리사: +5 지포 라이터
+					reward = new com.shatteredpixel.shatteredpixeldungeon.items.wands.ZippoLighter().upgrade(5).identify(false);
+					break;
 			}
 		Random.popGenerator();
 	}
@@ -114,7 +118,7 @@ public class VaultMirror extends NPC {
 
 						String sceneText = Messages.get(VaultMirror.class, "approach") + "\n\n";
 						switch (((Hero) c).heroClass){
-							case WARRIOR:
+							case WARRIOR: case ARISA: //[Manosaba] 아리사는 임시로 전사 대사
 								sceneText += Messages.get(VaultMirror.class, "scene_warrior");
 								break;
 							case MAGE:

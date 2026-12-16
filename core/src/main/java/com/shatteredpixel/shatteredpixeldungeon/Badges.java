@@ -956,6 +956,9 @@ public class Badges {
 			case CLERIC:
 				badge = Badge.MASTERY_CLERIC;
 				break;
+			case ARISA: //[Manosaba] 임시
+				badge = Badge.MASTERY_WARRIOR;
+				break;
 		}
 		
 		unlock(badge);

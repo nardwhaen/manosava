@@ -66,6 +66,9 @@ public class WndHeroInfo extends WndTabbed {
 			case MAGE: //[Manosaba] 노아: 페인트 통
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_PAINTCAN, null);
 				break;
+			case ARISA: //[Manosaba] 아리사: 지포 라이터
+				tabIcon = new ItemSprite(ItemSpriteSheet.WAND_FIREBOLT, null);
+				break;
 			case ROGUE:
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_CLOAK, null);
 				break;
@@ -186,6 +189,12 @@ public class WndHeroInfo extends WndTabbed {
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.ARTIFACT_PAINTCAN),
 							new ItemSprite(ItemSpriteSheet.WORN_SHORTSWORD),
 							new HeroIcon(HeroSubClass.NOA_WITCH), //[Manosaba] 마녀 인자: 마녀화 아이콘
+							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
+					break;
+				case ARISA: //[Manosaba] 아리사: 지포 라이터, 시작 장비, 발화 마법, 감정
+					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.WAND_FIREBOLT),
+							new ItemSprite(ItemSpriteSheet.GLOVES),
+							new HeroIcon(HeroSubClass.ARISA_WITCH),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case ROGUE:

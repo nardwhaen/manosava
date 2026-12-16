@@ -479,6 +479,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.RAPIER);
 			case CLERIC:
 				return new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME);
+			case ARISA: //[Manosaba] 지포 라이터
+				return new ItemSprite(ItemSpriteSheet.WAND_FIREBOLT);
 			default:
 				return null;
 		}

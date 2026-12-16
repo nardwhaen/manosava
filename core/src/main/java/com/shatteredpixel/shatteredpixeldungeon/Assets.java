@@ -248,6 +248,7 @@ public class Assets {
 		public static final String SHERRY   = "splashes/sherry.png"; //[Manosaba] 셰리 선택 화면 그림
 		public static final String MAGE     = "splashes/mage.jpg";
 		public static final String NOA      = "splashes/noa.png"; //[Manosaba] 노아 선택 화면 그림
+		public static final String ARISA    = "splashes/arisa.png"; //[Manosaba] 아리사 선택 화면 (임시 배경)
 		public static final String ROGUE    = "splashes/rogue.jpg";
 		public static final String HUNTRESS = "splashes/huntress.jpg";
 		public static final String DUELIST  = "splashes/duelist.jpg";
@@ -277,6 +278,7 @@ public class Assets {
 		public static final String NOA_WITCH    = "sprites/noa_witch.png"; //[Manosaba] 마녀화한 노아 (배치는 노아 시트와 같음)
 		public static final String MAGE     = "sprites/mage.png";
 		public static final String NOA      = "sprites/noa.png"; //[Manosaba] 죠가사키 노아 (12x17, 한 줄, 셰리와 같은 틀)
+		public static final String ARISA    = "sprites/arisa.png"; //[Manosaba] 시토 아리사 (12x17, 한 줄, 지금은 틀만 있는 임시 그림)
 		public static final String ROGUE    = "sprites/rogue.png";
 		public static final String HUNTRESS = "sprites/huntress.png";
 		public static final String DUELIST  = "sprites/duelist.png";

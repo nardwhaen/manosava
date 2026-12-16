@@ -56,7 +56,10 @@ public enum HeroSubClass {
 
 	//[Manosaba] 죠가사키 노아 서브클래스
 	NOA_GARDEN(HeroIcon.NOA_GARDEN),          //환상의 정원
-	NOA_WITCH(HeroIcon.NOA_WITCH);          //마녀화: 액체 조종 마법
+	NOA_WITCH(HeroIcon.NOA_WITCH),          //마녀화: 액체 조종 마법
+
+	//[Manosaba] 시토 아리사 서브클래스 (보조 직업 2는 미정)
+	ARISA_WITCH(HeroIcon.ARISA_WITCH);      //마녀화: 발화 마법
 
 	int icon;
 

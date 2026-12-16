@@ -848,6 +848,9 @@ public abstract class Char extends Actor {
 			return;
 		}
 
+		//[Manosaba] 아리사 발화 마법: 주는 피해 증가, 마녀화 중 화염 피해 증가(특성)
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.Arisa.outgoingDamage(this, dmg, src);
+
 		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){
 			HashSet<LifeLink> links = buffs(LifeLink.class);
 			for (LifeLink link : links.toArray(new LifeLink[0])){

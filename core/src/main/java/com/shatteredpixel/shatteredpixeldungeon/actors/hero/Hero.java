@@ -902,6 +902,7 @@ public class Hero extends Char {
 		Sherry.ensureSubclassBuffs(this);
 		//[Manosaba] 노아 마녀 수치 / 환상의 정원 버튼 유지
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.Noa.ensureBuffs(this);
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.Arisa.ensureBuffs(this); //[Manosaba]
 		
 		if (!ready) {
 			//do a full observe (including fog update) if not resting.
@@ -1768,6 +1769,11 @@ public class Hero extends Char {
 			float noaFactor = com.shatteredpixel.shatteredpixeldungeon.actors.hero.noa.Noa.incomingDamageFactor(this);
 			if (noaFactor < 1f){
 				dmg = Math.round(dmg * noaFactor);
+			}
+			//[Manosaba] 아리사: 발화 마법 10%/20% 감소
+			float arisaFactor = com.shatteredpixel.shatteredpixeldungeon.actors.hero.arisa.Arisa.incomingDamageFactor(this);
+			if (arisaFactor < 1f){
+				dmg = Math.round(dmg * arisaFactor);
 			}
 		}
 

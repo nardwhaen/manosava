@@ -28,7 +28,7 @@ public class ManosabaRoster {
 			new Entry("miria",   null),              //663 사에키 미리아
 			new Entry("margo",   null),              //664 호쇼 마고
 			new Entry("nanoka",  null),              //665 쿠로베 나노카
-			new Entry("alisa",   null),              //666 시토 아리사
+			new Entry("alisa",   HeroClass.ARISA),              //666 시토 아리사
 			new Entry("sherry",  HeroClass.WARRIOR), //667 타치바나 셰리
 			new Entry("hanna",   null),              //668 토노 한나
 			new Entry("coco",    null),              //669 사와타리 코코
