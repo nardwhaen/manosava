@@ -16,6 +16,9 @@ Shattered Pixel Dungeon v4.0.0 기반 모드 (GPLv3). 자세한 빌드·구조 �
 |---|---|---|
 | WARRIOR | 타치바나 셰리 | `actors/hero/sherry/` |
 | MAGE | 죠가사키 노아 | `actors/hero/noa/`, `actors/hero/abilities/noa/`, `items/artifacts/PaintCan.java` |
+| ARISA (새 자리) | 시토 아리사 | `actors/hero/arisa/`, `items/wands/ZippoLighter.java` |
+
+- 영웅 선택 화면 목록·순서: `actors/hero/ManosabaRoster.java` (캐릭터를 만들면 null을 HeroClass로 바꿈, 벌집 배치는 자동)
 
 기획안·텍스트 초안은 노션 "Manosaba Pixel Dungeon 기획" 페이지에 있다.
 
